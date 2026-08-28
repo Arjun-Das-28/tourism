@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Administrator Command Center | Go to a TRIP</title>
+  <meta name="description" content="Centralized Administration Command Center for Go to a TRIP. Manage operations hubs, manager assignments, regional revenue, and promo code governance." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              900: '#0c4a6e',
+            },
+            admin: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              900: '#312e81',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Cinzel"', 'serif'],
+            brand: ['"Syne"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Admin Left Sidebar Menu Overrides */
+    .admin-tab-btn {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .admin-tab-btn:hover:not(.active) {
+      background-color: #f5f3ff;
+      color: #4f46e5;
+      transform: translateX(4px);
+    }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+      transform: translateX(4px);
+    }
+    .admin-tab-btn.active .tab-icon-box {
+      background-color: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+    .admin-tab-btn.active .tab-badge-custom {
+      background-color: #ffffff !important;
+      color: #4f46e5 !important;
+    }
+    .admin-badge-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f7fc] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Ambient Glow Background -->
+  <div class="ambient-glow-1" style="background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);"></div>
+  <div class="ambient-glow-2" style="background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);"></div>
+
+  <!-- ================= TOP EXECUTIVE ADMIN BAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-2xl border-b border-indigo-200 shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand & Deck Title -->
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 border border-indigo-300 p-[2px] shadow-lg shadow-indigo-600/20 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-gradient-to-tr from-indigo-600 to-blue-700 text-white rounded-2xl flex items-center justify-center">
+              <i class="fa-solid fa-om text-lg group-hover:rotate-12 transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="brand-stylish-logo text-lg font-black text-slate-950">
+                Go to a <span class="text-indigo-600 font-black tracking-wider">TRIP</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 font-black text-[10px] uppercase tracking-wider">
+                System Admin Command Center
+              </span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 admin-badge-pulse"></span> Master Root Active • All Regional Operations Hubs Connected
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Admin Profile & Logout -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Admin Profile & Logout -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-700 text-white flex items-center justify-center font-black text-xs shadow">
+            AD
+          </div>
+          <div class="hidden sm:block text-left">
+            <span id="admin-profile-name" class="text-xs font-black text-slate-900 block leading-tight">Rajendra Deva Raya</span>
+            <span id="admin-role-title" class="text-[10px] text-indigo-700 font-bold block">System Administrator</span>
+          </div>
+          <button onclick="window.adminLogout()" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition border border-rose-200 ml-2" title="Sign Out of Admin Command Center">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ================= MAIN ADMIN INTERFACE (LEFT SIDEBAR + RIGHT CONTENT) ================= -->
+  <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+    
+    <!-- LEFT SIDEBAR NAVIGATION MENU -->
+    <aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-24 z-30">
+      <div class="glass-panel p-4 rounded-3xl border border-indigo-200 shadow-xl bg-white/95 backdrop-blur-xl flex flex-col gap-2">
+        
+        <!-- Sidebar Header -->
+        <div class="px-2 py-1 border-b border-indigo-100 mb-1 flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-screwdriver-wrench text-indigo-600"></i> Admin Governance
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-[9px]">Root Tier</span>
+        </div>
+
+        <!-- Navigation Buttons Stack -->
+        <nav class="flex flex-col gap-1.5">
+          <button onclick="switchAdminTab('overview')" id="tab-btn-overview" class="admin-tab-btn active w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-chart-pie"></i></span>
+            <span class="flex-1 font-bold">Admin Overview</span>
+          </button>
+
+          <button onclick="switchAdminTab('managers')" id="tab-btn-managers" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-users-gear"></i></span>
+            <span class="flex-1 font-bold">Manager & Hub Allocations</span>
+          </button>
+
+          <button onclick="switchAdminTab('revenue')" id="tab-btn-revenue" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-money-bill-trend-up"></i></span>
+            <span class="flex-1 font-bold">Manager Revenue Monitor</span>
+          </button>
+
+          <button onclick="switchAdminTab('promos')" id="tab-btn-promos" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-tags"></i></span>
+            <span class="flex-1 font-bold">Regional Promo Codes</span>
+          </button>
+
+          <button onclick="switchAdminTab('troubleshooting')" id="tab-btn-troubleshooting" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-headset"></i></span>
+            <span class="flex-1 font-bold">Manager Operations Desk</span>
+            <span id="admin-open-issues-badge" class="tab-badge-custom w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm">2</span>
+          </button>
+
+          <button onclick="switchAdminTab('meetings')" id="tab-btn-meetings" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-calendar-check"></i></span>
+            <span class="flex-1 font-bold">Zonal Briefings & Meetings</span>
+            <span id="admin-meetings-badge" class="tab-badge-custom w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-black flex items-center justify-center shadow-sm" style="display:none;">3</span>
+          </button>
+
+          <button onclick="switchAdminTab('health')" id="tab-btn-health" class="admin-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-indigo-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-heart-pulse"></i></span>
+            <span class="flex-1 font-bold">System Health & Nodes</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Footer Status Card -->
+        <div class="mt-3 pt-3 border-t border-indigo-100 px-3.5 py-2.5 bg-indigo-50/80 rounded-2xl border border-indigo-200/80">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 admin-badge-pulse"></span>
+              <span class="text-[11px] font-black text-slate-900">Root Node Online</span>
+            </div>
+            <span class="text-[9px] font-mono text-indigo-700 font-black">v2.6.4</span>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-0.5 font-medium">5 Regional Hubs Syncing OK</p>
+        </div>
+
+      </div>
+    </aside>
+
+
+    <!-- RIGHT MAIN CONTENT PANELS CONTAINER -->
+    <main class="flex-1 min-w-0 w-full space-y-8">
+
+      <!-- ================= 1. ADMIN OVERVIEW DASHBOARD ================= -->
+      <section id="admin-panel-overview" class="space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Ecosystem Master Dashboard</h2>
+            <p class="text-xs text-slate-500 font-medium">Cross-regional operations telemetry, revenue aggregation, and operational health</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.runQuickDiagnostics()" class="glass-btn-primary px-4 py-2 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5 bg-gradient-to-r from-indigo-600 to-indigo-700">
+              <i class="fa-solid fa-arrows-rotate"></i> Sync All Hub Nodes
+            </button>
+            <button onclick="window.exportEcosystemAuditCSV()" class="glass-btn px-3.5 py-2 rounded-xl text-slate-800 font-bold text-xs shadow-sm transition flex items-center gap-1.5 border border-indigo-200">
+              <i class="fa-solid fa-file-csv text-indigo-600"></i> Export Audit
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Global Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <div class="glass-panel p-5 rounded-3xl border border-indigo-200 bg-white/95 shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Gross Ecosystem Revenue</span>
+              <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-base font-black"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+            </div>
+            <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-total-ecosystem-revenue">₹1,42,80,000</div>
+            <div class="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-arrow-trend-up"></i> +34.2% across 5 regional hubs
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-blue-200 bg-white/95 shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Assigned Hub Managers</span>
+              <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-base font-black"><i class="fa-solid fa-user-tie"></i></span>
+            </div>
+            <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-active-managers-count">5 Active</div>
+            <div class="text-xs text-blue-700 font-bold mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-emerald-500"></i> 100% Hub Coverage
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-amber-200 bg-white/95 shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Active Regional Promos</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base font-black"><i class="fa-solid fa-tags"></i></span>
+            </div>
+            <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-active-promos-count">8 Promos</div>
+            <div class="text-xs text-amber-700 font-bold mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-lock"></i> Regional Geofencing Active
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-rose-200 bg-white/95 shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Manager Support Tickets</span>
+              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-base font-black"><i class="fa-solid fa-headset"></i></span>
+            </div>
+            <div class="text-3xl font-black text-rose-950 mt-2 font-heading" id="stat-pending-issues-count">2 Pending</div>
+            <div class="text-xs text-rose-600 font-bold mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-clock"></i> Requires Admin Triage
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Manager Revenue Leaderboard & Hub Quick Overview Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Top Revenue Generating Managers (2 cols) -->
+          <div class="lg:col-span-2 glass-panel p-6 rounded-3xl border border-indigo-200 bg-white/95 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-500"></i> Manager Performance & Revenue Leaderboard
+              </h3>
+              <button onclick="switchAdminTab('revenue')" class="text-xs text-indigo-600 font-bold hover:underline">
+                View Full Breakdown →
+              </button>
+            </div>
+
+            <div class="space-y-3.5" id="admin-top-managers-container">
+              <!-- Injected via js/admin.js -->
+            </div>
+          </div>
+
+          <!-- Quick Hub Status Ticker (1 col) -->
+          <div class="glass-panel p-6 rounded-3xl border border-indigo-200 bg-white/95 shadow-lg flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-black text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-tower-broadcast text-indigo-600"></i> Regional Hub Nodes
+              </h3>
+              <p class="text-xs text-slate-500 mb-4 font-medium">Live circuit availability and manager assignment status</p>
+              
+              <div class="space-y-2.5" id="admin-quick-hubs-list">
+                <!-- Injected via js/admin.js -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-indigo-100">
+              <button onclick="switchAdminTab('managers')" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-black text-xs transition border border-indigo-200 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-user-plus"></i> Reassign / Manage Hubs
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 2. MANAGER & HUB ALLOCATIONS ================= -->
+      <section id="admin-panel-managers" class="space-y-6 hidden">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Manager & Regional Hub Allocations</h2>
+            <p class="text-xs text-slate-500 font-medium">Assign operations managers to Andhra Pradesh & South India tourism circuits</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.openAddManagerModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500">
+              <i class="fa-solid fa-user-plus"></i> Register New Manager
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Regional Hub Status Cards (Real-time Hub Status Object) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-tower-broadcast text-indigo-600"></i> Live Regional Hub Status (Synchronized with Hub Managers)
+            </span>
+            <span class="text-[10px] text-slate-400 font-bold">5 Regional Nodes Active</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="admin-hubs-status-grid">
+            <!-- Injected via js/admin.js -->
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl border border-indigo-200 overflow-hidden bg-white/95 shadow-lg">
+          <div class="p-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3 bg-white">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-black text-slate-900">Regional Hubs & Manager Roster</h3>
+              <span id="admin-hubs-count-badge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-black">5 Hubs</span>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative w-48 sm:w-56">
+                <input type="text" id="filter-admin-manager-search" oninput="renderAdminHubsTable()" placeholder="Search Name, ID, Hub, Phone..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200 focus:border-indigo-500 shadow-sm" />
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+              </div>
+
+              <select id="filter-admin-manager-region" onchange="renderAdminHubsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">📍 All Regional Hubs</option>
+                <option value="Tirupati">🛕 Tirupati Hub</option>
+                <option value="Araku">☕ Vizag-Araku Hub</option>
+                <option value="Srisailam">🌿 Srisailam Hub</option>
+                <option value="Gandikota">🏜️ Gandikota Hub</option>
+                <option value="Godavari">🚤 Godavari-Amaravati Hub</option>
+              </select>
+
+              <select id="filter-admin-manager-status" onchange="renderAdminHubsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">⚡ All Statuses & Tiers</option>
+                <option value="Active">🟢 Active</option>
+                <option value="Extra Shift Required">⚡ Extra Shift Required</option>
+                <option value="Upgrade Needed">⚠️ Upgrade Needed</option>
+                <option value="Closed Temporarily">⛔ Closed Temporarily</option>
+                <option value="Top Performer">🏆 Top Performer</option>
+                <option value="Target Exceeded">✓ Target Exceeded</option>
+                <option value="Scaling">🚀 Scaling Hub</option>
+                <option value="Provisioned">🆕 Newly Provisioned</option>
+              </select>
+
+              <select id="filter-admin-manager-revenue" onchange="renderAdminHubsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">💰 All Revenue Brackets</option>
+                <option value="30L+">Above ₹30 Lakhs</option>
+                <option value="15L-30L">₹15L – ₹30L</option>
+                <option value="under15L">Under ₹15 Lakhs</option>
+              </select>
+
+              <button onclick="window.resetManagerFilters()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition border border-slate-200" title="Reset All Filters">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-50/70 border-b border-indigo-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Unique Manager ID</th>
+                  <th class="py-3.5 px-4">Operations Manager</th>
+                  <th class="py-3.5 px-4">Assigned Regional Hub</th>
+                  <th class="py-3.5 px-4">Live Hub Status</th>
+                  <th class="py-3.5 px-4">Performance Tier</th>
+                  <th class="py-3.5 px-4">Monthly Revenue</th>
+                  <th class="py-3.5 px-4 text-right">Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-hubs-table-body" class="divide-y divide-indigo-100 text-xs">
+                <!-- Injected via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= 3. REVENUE BY MANAGER & HUB ================= -->
+      <section id="admin-panel-revenue" class="space-y-6 hidden">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Manager Revenue & Target Analytics</h2>
+            <p class="text-xs text-slate-500 font-medium">Audit gross bookings, operating margin contribution, and achievement rates per manager</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.exportManagerRevenueCSV()" class="glass-btn px-4 py-2.5 rounded-xl text-slate-800 font-black text-xs shadow-sm transition flex items-center gap-1.5 border border-indigo-200">
+              <i class="fa-solid fa-file-excel text-emerald-600"></i> Download Revenue Statement (CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Manager Revenue Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="admin-manager-revenue-cards">
+          <!-- Injected via js/admin.js -->
+        </div>
+
+        <!-- Master Revenue Audit Table -->
+        <div class="glass-panel rounded-3xl border border-indigo-200 overflow-hidden bg-white/95 shadow-lg">
+          <div class="p-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3 bg-white">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-table-list text-indigo-600"></i> Detailed Manager Revenue Reconciliation Ledger
+            </h3>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative w-44 sm:w-52">
+                <input type="text" id="filter-admin-revenue-search" oninput="renderAdminRevenuePanel()" placeholder="Search Manager, ID, Hub..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200 focus:border-indigo-500 shadow-sm" />
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+              </div>
+
+              <select id="filter-admin-revenue-region" onchange="renderAdminRevenuePanel()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">📍 All Regional Hubs</option>
+                <option value="Tirupati">🛕 Tirupati Hub</option>
+                <option value="Araku">☕ Vizag-Araku Hub</option>
+                <option value="Srisailam">🌿 Srisailam Hub</option>
+                <option value="Gandikota">🏜️ Gandikota Hub</option>
+                <option value="Godavari">🚤 Godavari Hub</option>
+              </select>
+
+              <select id="filter-admin-revenue-sort" onchange="renderAdminRevenuePanel()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="rev-desc">Sort: Revenue (High to Low)</option>
+                <option value="rev-asc">Sort: Revenue (Low to High)</option>
+                <option value="target-desc">Sort: % Target Achieved</option>
+                <option value="rating-desc">Sort: Rating (High to Low)</option>
+                <option value="tours-desc">Sort: Bookings Volume</option>
+              </select>
+
+              <button onclick="window.resetRevenueFilters()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition border border-slate-200" title="Reset All Filters">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-50/70 border-b border-indigo-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Unique Manager ID</th>
+                  <th class="py-3.5 px-4">Manager Profile</th>
+                  <th class="py-3.5 px-4">Assigned Territory</th>
+                  <th class="py-3.5 px-4">Bookings Volume</th>
+                  <th class="py-3.5 px-4">Gross Revenue</th>
+                  <th class="py-3.5 px-4">Target vs Actual</th>
+                  <th class="py-3.5 px-4">Platform Margin (28%)</th>
+                  <th class="py-3.5 px-4">Rating</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-revenue-table-body" class="divide-y divide-indigo-100 text-xs">
+                <!-- Injected via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= 4. REGIONAL PROMO CODE GOVERNANCE ================= -->
+      <section id="admin-panel-promos" class="space-y-6 hidden">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Regional Promo Code Governance</h2>
+            <p class="text-xs text-slate-500 font-medium">Verify manager discount submissions, approve promotional campaigns, and manage regional pricing locks</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.openAddRegionalPromoModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500">
+              <i class="fa-solid fa-plus"></i> Create Regional Promo Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Manager Submitted Promo Verification Queue Banner -->
+        <div id="admin-promo-verification-queue-container">
+          <!-- Injected via js/admin.js: renderAdminPromoVerificationQueue() -->
+        </div>
+
+        <div class="glass-panel rounded-3xl border border-indigo-200 overflow-hidden bg-white/95 shadow-lg">
+          <div class="p-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-black text-slate-900">Regional Promo Codes Registry</h3>
+              <span id="admin-promos-count-badge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-black">6 Codes</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative w-44 sm:w-52">
+                <input type="text" id="filter-admin-promo-search" oninput="renderAdminPromosTable()" placeholder="Search Code, Tag..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200 shadow-sm" />
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+              </div>
+
+              <select id="filter-admin-promo-region" onchange="renderAdminPromosTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">📍 All Regional Hubs</option>
+                <option value="Tirupati">🛕 Tirupati Hub</option>
+                <option value="Araku">☕ Vizag-Araku Hub</option>
+                <option value="Srisailam">🌿 Srisailam Hub</option>
+                <option value="Gandikota">🏜️ Gandikota Hub</option>
+                <option value="Godavari">🚤 Godavari Hub</option>
+                <option value="Global">🌏 Global (All Hubs)</option>
+              </select>
+
+              <select id="filter-admin-promo-status" onchange="renderAdminPromosTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">Status: All</option>
+                <option value="Pending Verification">⏳ Pending Verification</option>
+                <option value="Active">🟢 Active Only</option>
+                <option value="Paused">⏸️ Paused Only</option>
+                <option value="Rejected">❌ Rejected Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-50/70 border-b border-indigo-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Promo Code & Tag</th>
+                  <th class="py-3.5 px-4">Governing Hub / Region</th>
+                  <th class="py-3.5 px-4">Discount Value</th>
+                  <th class="py-3.5 px-4">Min Spend</th>
+                  <th class="py-3.5 px-4">Redemption Count</th>
+                  <th class="py-3.5 px-4">Total Revenue Generated</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-promos-table-body" class="divide-y divide-indigo-100 text-xs">
+                <!-- Injected via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= 5. OPERATIONS & MANAGER TROUBLESHOOTING DESK ================= -->
+      <section id="admin-panel-troubleshooting" class="space-y-6 hidden">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Manager Operations & Troubleshooting Desk</h2>
+            <p class="text-xs text-slate-500 font-medium">Triage manager operational bottlenecks, payment webhook timeouts, and room inventory sync</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.openLogIncidentModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500">
+              <i class="fa-solid fa-circle-exclamation"></i> Log Incident
+            </button>
+            <button onclick="window.resolveAllIssues()" class="glass-btn px-3.5 py-2.5 rounded-xl text-emerald-800 font-black text-xs shadow-sm transition flex items-center gap-1.5 border border-emerald-300 bg-emerald-50">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i> 1-Click Resolve All
+            </button>
+          </div>
+        </div>
+
+        <!-- Issue Cards / Registry -->
+        <div class="glass-panel rounded-3xl border border-indigo-200 overflow-hidden bg-white/95 shadow-lg">
+          <div class="p-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Active Manager Incident Tickets
+            </h3>
+            
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-admin-issue-status" onchange="renderAdminIssuesTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">Ticket Status: All</option>
+                <option value="Open">Open Only</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+
+              <select id="filter-admin-issue-severity" onchange="renderAdminIssuesTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-indigo-200">
+                <option value="all">Severity: All</option>
+                <option value="P1">P1 - High</option>
+                <option value="P2">P2 - Medium</option>
+                <option value="P3">P3 - Low</option>
+              </select>
+
+              <span id="admin-troubleshoot-count" class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-black">2 Open</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-50/70 border-b border-indigo-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Ticket ID & Time</th>
+                  <th class="py-3.5 px-4">Reporting Hub & Manager</th>
+                  <th class="py-3.5 px-4">Issue Description</th>
+                  <th class="py-3.5 px-4">Severity</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Admin Resolution</th>
+                </tr>
+              </thead>
+              <tbody id="admin-troubleshoot-table-body" class="divide-y divide-indigo-100 text-xs">
+                <!-- Injected via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= 6. ZONAL BRIEFINGS & MEETINGS ================= -->
+      <section id="admin-panel-meetings" class="space-y-6 hidden">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-purple-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Zonal Boardroom</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Zonal Briefings & Executive Meetings
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Host Sovereign Directives and regional operational syncs with your assigned Hub Operations Managers.
+              </p>
+            </div>
+            <button onclick="window.openAdminScheduleMeetingModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-xs shadow-lg transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-plus"></i> Schedule Zonal Meeting
+            </button>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-admin-meeting-search" oninput="window.renderAdminMeetings()" placeholder="Search meetings by title, ID, organizer, or hub..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-purple-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-admin-meeting-status" onchange="window.renderAdminMeetings()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Statuses</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="In Progress">In Progress 🟢</option>
+              <option value="Completed">Completed ✓</option>
+              <option value="Cancelled">Cancelled ❌</option>
+            </select>
+          </div>
+
+          <!-- Meetings Grid Container -->
+          <div id="admin-meetings-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <!-- Dynamic cards injected via js/admin.js -->
+          </div>
+
+          <!-- Master Meetings Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-purple-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Meeting Directive</th>
+                  <th class="px-4 py-3">Organizer Tier</th>
+                  <th class="px-4 py-3">Date, Time & Mode</th>
+                  <th class="px-4 py-3">Target Zone & Attendees</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Zonal Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-meetings-table-body">
+                <!-- Injected via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 7. SYSTEM HEALTH & NODES ================= -->
+      <section id="admin-panel-health" class="space-y-6 hidden">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">System Health & Diagnostic Telemetry</h2>
+            <p class="text-xs text-slate-500 font-medium">Real-time health status of Razorpay webhooks, Temple Devasthanam APIs, and GPS telemetry</p>
+          </div>
+          <button onclick="window.runQuickDiagnostics()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500">
+            <i class="fa-solid fa-stethoscope"></i> Run Full Health Check
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-panel p-5 rounded-3xl border border-emerald-300 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-600 uppercase">Payment Gateway Latency</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">99.98% Uptime</span>
+            </div>
+            <div class="text-2xl font-black text-emerald-950 font-heading">18ms</div>
+            <span class="text-[10px] text-slate-500 block mt-1">Razorpay UPI & International Gateway</span>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-sky-300 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-600 uppercase">Temple VIP API Node</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-black">Synced</span>
+            </div>
+            <div class="text-2xl font-black text-sky-950 font-heading">42ms</div>
+            <span class="text-[10px] text-slate-500 block mt-1">TTD & Srisailam Devasthanam Treasury</span>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-indigo-300 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-600 uppercase">Transport GPS Telemetry</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-black">24 Active</span>
+            </div>
+            <div class="text-2xl font-black text-indigo-950 font-heading">Live</div>
+            <span class="text-[10px] text-slate-500 block mt-1">Fleet Chauffeur Tracking & Daily Bata</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ================= ADMIN MODAL DIALOGS ================= -->
+  <div id="admin-generic-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="modal-content-wrapper relative w-full max-w-2xl my-auto">
+      <div id="admin-modal-content"></div>
+    </div>
+  </div>
+
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

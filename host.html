@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Sovereign Command Center | Go to a TRIP</title>
+  <meta name="description" content="Apex Sovereign Authority Portal for Go to a TRIP - Admin Governance, Zone Allocation, Financial Clearances & Workforce Directory." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              900: '#0c4a6e',
+            },
+            royal: {
+              gold: '#d97706',
+              amber: '#b45309',
+              crown: '#78350f'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .host-glow-1 {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, transparent 70%);
+      top: -150px;
+      right: -150px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .host-glow-2 {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.10) 0%, transparent 70%);
+      bottom: -150px;
+      left: -150px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .host-tab-btn.active {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 20px -5px rgba(180, 83, 9, 0.35);
+      border-color: #d97706 !important;
+    }
+    .host-tab-btn.active .host-icon-box {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+    }
+    .host-badge-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#fbf9f5] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-600 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient Glow Backgrounds -->
+  <div class="host-glow-1"></div>
+  <div class="host-glow-2"></div>
+
+  <!-- ================= TOP SOVEREIGN HOST EXECUTIVE BAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-2xl border-b border-amber-200 shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand & Apex Title -->
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 p-[2px] shadow-lg shadow-amber-600/20 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-gradient-to-tr from-amber-600 via-amber-700 to-yellow-600 text-white rounded-2xl flex items-center justify-center">
+              <i class="fa-solid fa-om text-lg group-hover:rotate-12 transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="brand-stylish-logo text-lg font-black text-slate-950">
+                Go to a <span class="text-amber-600 font-black tracking-wider">TRIP</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 border border-amber-300 font-black text-[10px] uppercase tracking-wider">
+                👑 Apex Sovereign Authority
+              </span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 host-badge-pulse"></span> Supreme Governing Board Active • All Zonal Admins & Hubs Under Direct Oversight
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Host Profile & Logout -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Host Profile & Logout -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 to-yellow-600 text-white flex items-center justify-center font-black text-xs shadow-md">
+            SV
+          </div>
+          <div class="hidden sm:block text-left">
+            <span id="host-profile-name" class="text-xs font-black text-slate-900 block leading-tight">Siddhartha Varma</span>
+            <span id="host-role-title" class="text-[10px] text-amber-800 font-bold block">Host & Board Chair</span>
+          </div>
+          <button onclick="window.hostLogout()" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition border border-rose-200 ml-2" title="Sign Out of Host Sovereign Center">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ================= MAIN HOST INTERFACE (LEFT SIDEBAR + RIGHT MAIN CONTENT) ================= -->
+  <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+    
+    <!-- LEFT SIDEBAR NAVIGATION MENU -->
+    <aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-24 z-30">
+      <div class="glass-panel p-4 rounded-3xl border border-amber-200 shadow-xl bg-white/95 backdrop-blur-xl flex flex-col gap-2">
+        
+        <!-- Sidebar Header -->
+        <div class="px-2 py-1 border-b border-amber-100 mb-1 flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase text-amber-900 tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-crown text-amber-600"></i> Sovereign Modules
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 font-extrabold text-[9px]">Apex Tier</span>
+        </div>
+
+        <!-- Navigation Buttons Stack -->
+        <nav class="flex flex-col gap-1.5">
+          <button onclick="switchHostTab('overview')" id="tab-btn-overview" class="host-tab-btn active w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-chart-pie"></i></span>
+            <span class="flex-1 font-bold">Sovereign Overview</span>
+          </button>
+
+          <button onclick="switchHostTab('admins')" id="tab-btn-admins" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3 relative">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="flex-1 font-bold">Admin Governance & Zones</span>
+            <span id="host-admin-badge" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-black shadow-sm" style="display:none;">1</span>
+          </button>
+
+          <button onclick="switchHostTab('workforce')" id="tab-btn-workforce" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-users-gear"></i></span>
+            <span class="flex-1 font-bold">Unified Workforce Directory</span>
+          </button>
+
+          <button onclick="switchHostTab('transactions')" id="tab-btn-transactions" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3 relative">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-money-bill-transfer"></i></span>
+            <span class="flex-1 font-bold">Transaction Clearance</span>
+            <span id="host-tx-badge" class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-black shadow-sm" style="display:none;">3</span>
+          </button>
+
+          <button onclick="switchHostTab('promos')" id="tab-btn-promos" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3 relative">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-tags"></i></span>
+            <span class="flex-1 font-bold">Sovereign Promo Vault</span>
+            <span id="host-promo-badge" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-black shadow-sm" style="display:none;">2</span>
+          </button>
+
+          <button onclick="switchHostTab('meetings')" id="tab-btn-meetings" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3 relative">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-calendar-check"></i></span>
+            <span class="flex-1 font-bold">Executive Meetings & Board</span>
+            <span id="host-meetings-badge" class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-black shadow-sm" style="display:none;">3</span>
+          </button>
+
+          <button onclick="switchHostTab('audit')" id="tab-btn-audit" class="host-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-amber-50 transition flex items-center gap-3">
+            <span class="host-icon-box w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-scroll"></i></span>
+            <span class="flex-1 font-bold">Global Audit Ledger</span>
+          </button>
+        </nav>
+
+        <!-- Sovereign Seal Card -->
+        <div class="mt-3 pt-3 border-t border-amber-100 px-3.5 py-3 bg-amber-50/70 rounded-2xl border border-amber-200/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 host-badge-pulse"></span>
+            <span class="text-[11px] font-black text-amber-950">Host Sovereign Seal</span>
+          </div>
+          <p class="text-[10px] text-amber-800 mt-1 leading-relaxed">
+            Ultimate governance over all Zonal Admins, Manager appointments, financial settlements, and platform promo codes.
+          </p>
+        </div>
+
+      </div>
+    </aside>
+
+
+    <!-- RIGHT MAIN CONTENT PANELS CONTAINER -->
+    <main class="flex-1 min-w-0 w-full space-y-8">
+
+      <!-- ================= 1. SOVEREIGN OVERVIEW PANEL ================= -->
+      <section id="host-panel-overview" class="space-y-6">
+
+        <!-- Executive Sovereign Greeting -->
+        <div class="glass-panel p-6 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-amber-50/60 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-600 text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-amber-600/30">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-2xl font-black text-slate-900 font-heading">
+                  Host Apex Command Center
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-400 text-[10px] font-black uppercase">
+                  Board Sovereign Authority
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 font-medium mt-1">
+                Overseeing <strong>4 Regional Zones</strong>, <strong>5 Operational Hubs</strong>, and <strong>100% Platform Financial Settlements</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button onclick="switchHostTab('admins')" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-black shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved"></i> Govern Admins
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Sovereign KPIs Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <div class="glass-panel p-5 rounded-3xl border border-amber-200 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Global Ecosystem GMV</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base"><i class="fa-solid fa-coins"></i></span>
+            </div>
+            <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-host-gmv">₹2,84,80,000</div>
+            <div class="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-arrow-trend-up"></i> +32.8% YoY Expansion
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-indigo-200 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Zonal Administrators</span>
+              <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-base"><i class="fa-solid fa-shield-halved"></i></span>
+            </div>
+            <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-host-admin-count">4 Zonal Admins</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">
+              Supervising 5 Regional Hubs
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-teal-200 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Admin Transactions</span>
+              <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-base"><i class="fa-solid fa-receipt"></i></span>
+            </div>
+            <div class="text-2xl font-black text-teal-950 mt-2 font-heading" id="stat-host-tx-pending">3 Awaiting Clearance</div>
+            <div class="text-xs text-amber-600 font-bold mt-1">
+              Host Sovereign Authorization Needed
+            </div>
+          </div>
+
+          <div class="glass-panel p-5 rounded-3xl border border-amber-200 bg-white/95 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase">Promo Code Clearances</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base"><i class="fa-solid fa-tags"></i></span>
+            </div>
+            <div class="text-2xl font-black text-amber-950 mt-2 font-heading" id="stat-host-promo-pending">2 Pending Approval</div>
+            <div class="text-xs text-indigo-700 font-bold mt-1">
+              Final Sovereign Publishing Queue
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Zonal Admins Performance Leaderboard -->
+        <div class="glass-panel p-6 rounded-3xl border border-amber-200 bg-white/95 shadow-lg">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-3 mb-4">
+            <div>
+              <h3 class="text-base font-black text-slate-900 font-heading">
+                👑 Zonal Administrators Performance Leaderboard
+              </h3>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">
+                Territory GMV, supervised hub managers, and direct reporting lines to Host Authority.
+              </p>
+            </div>
+            <button onclick="switchHostTab('admins')" class="text-xs font-bold text-amber-800 hover:text-amber-600 flex items-center gap-1">
+              View All Admins <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="space-y-3" id="host-top-admins-leaderboard">
+            <!-- Dynamic JS injected -->
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= 2. ADMIN GOVERNANCE & ZONES PANEL ================= -->
+      <section id="host-panel-admins" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-indigo-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded">Zonal Governance</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Regional Administrators Registry & Zone Allocation
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Verify new admins, reassign territory zones, audit lifetime performance, or suspend credentials.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-host-admin-search" oninput="window.renderHostAdminsTable()" placeholder="Search Admin by name, ID (ADM-XXX), or assigned zone..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-amber-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-host-admin-status" onchange="window.renderHostAdminsTable()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Verification Statuses</option>
+              <option value="Verified">Verified Active</option>
+              <option value="Pending Clearance">Pending Clearance</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+
+          <!-- Admins Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-amber-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Administrator</th>
+                  <th class="px-4 py-3">Assigned Zone & Hubs</th>
+                  <th class="px-4 py-3">Lifetime GMV & Managers</th>
+                  <th class="px-4 py-3">Clearance Status</th>
+                  <th class="px-4 py-3 text-right">Sovereign Actions</th>
+                </tr>
+              </thead>
+              <tbody id="host-admins-table-body">
+                <!-- Injected via js/host.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 3. UNIFIED WORKFORCE DIRECTORY PANEL ================= -->
+      <section id="host-panel-workforce" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-emerald-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Enterprise Personnel</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Unified Workforce Directory & Reporting Hierarchy
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Comprehensive directory of all Regional Administrators and Operations Managers across all circuits.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-workforce-search" oninput="window.renderWorkforceDirectory()" placeholder="Search workforce by Name, ID (ADM/MGR), Zone, or Email..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-emerald-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-workforce-role" onchange="window.renderWorkforceDirectory()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Roles (Admins & Managers)</option>
+              <option value="Zonal Administrator">Zonal Administrators Only</option>
+              <option value="Operations Manager">Operations Managers Only</option>
+            </select>
+          </div>
+
+          <!-- Workforce Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-emerald-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Employee Profile</th>
+                  <th class="px-4 py-3">Role & Tier</th>
+                  <th class="px-4 py-3">Governing Zone & Reporting Line</th>
+                  <th class="px-4 py-3">Gross Revenue</th>
+                  <th class="px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="host-workforce-table-body">
+                <!-- Injected via js/host.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 4. TRANSACTION CLEARANCE PANEL ================= -->
+      <section id="host-panel-transactions" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-teal-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-teal-800 bg-teal-100 px-2 py-0.5 rounded">Treasury & Escrow</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Admin Financial Settlements & Transaction Clearance
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                High-value disbursements, vendor payouts, and hotel group settlements requiring Sovereign Host Authorization.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-host-tx-search" oninput="window.renderHostTransactionsTable()" placeholder="Search transactions by recipient, admin, or reference ID..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-teal-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-host-tx-status" onchange="window.renderHostTransactionsTable()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Transactions</option>
+              <option value="Pending">Pending Host Clearance</option>
+              <option value="Verified">Verified & Disbursed</option>
+            </select>
+          </div>
+
+          <!-- Transactions Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-teal-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Tx Ref & Time</th>
+                  <th class="px-4 py-3">Vendor / Recipient & Admin</th>
+                  <th class="px-4 py-3">Disbursement Amount</th>
+                  <th class="px-4 py-3">Clearance Status</th>
+                  <th class="px-4 py-3 text-right">Sovereign Action</th>
+                </tr>
+              </thead>
+              <tbody id="host-transactions-table-body">
+                <!-- Injected via js/host.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 5. SOVEREIGN PROMO VAULT PANEL ================= -->
+      <section id="host-panel-promos" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-amber-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded">Multi-Tier Campaign Approval</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Sovereign Promo Code Approval Vault
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Review and grant final sovereign clearance for promo codes created by Admins and 2-step forwarded proposals from Managers.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-host-promo-search" oninput="window.renderHostPromoVault()" placeholder="Search promo codes, campaign tags, or regional hubs..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-amber-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-host-promo-status" onchange="window.renderHostPromoVault()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Statuses</option>
+              <option value="pending">Awaiting Host Approval</option>
+              <option value="Active">Published Live</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <!-- Promos Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-amber-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Promo Code & Region</th>
+                  <th class="px-4 py-3">Discount & Min Spend</th>
+                  <th class="px-4 py-3">Submitted By & Route</th>
+                  <th class="px-4 py-3">Approval Stage</th>
+                  <th class="px-4 py-3 text-right">Sovereign Action</th>
+                </tr>
+              </thead>
+              <tbody id="host-promos-table-body">
+                <!-- Injected via js/host.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 6. SOVEREIGN EXECUTIVE MEETINGS PANEL ================= -->
+      <section id="host-panel-meetings" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-purple-200 bg-white/95 shadow-lg">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Sovereign Boardroom</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Executive Meetings & Zonal Briefings
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Schedule strategic platform briefings for Zonal Administrators and review regional meetings in real-time.
+              </p>
+            </div>
+            <button onclick="window.openHostScheduleMeetingModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs shadow-lg transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-plus"></i> Schedule Sovereign Meeting
+            </button>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <div class="flex-1 relative">
+              <input type="text" id="filter-host-meeting-search" oninput="window.renderHostMeetings()" placeholder="Search meetings by Title, ID, Organizer, or Zone..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-slate-200 focus:border-purple-500 shadow-sm" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <select id="filter-host-meeting-status" onchange="window.renderHostMeetings()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Meeting Statuses</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="In Progress">In Progress 🟢</option>
+              <option value="Completed">Completed ✓</option>
+              <option value="Cancelled">Cancelled ❌</option>
+            </select>
+            <select id="filter-host-meeting-type" onchange="window.renderHostMeetings()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-slate-200 shadow-sm">
+              <option value="all">All Meeting Types</option>
+              <option value="Executive Sovereign Briefing">Executive Sovereign Briefings</option>
+              <option value="Zonal Strategy">Zonal Strategy Syncs</option>
+              <option value="Emergency Alignment">Emergency Escalations</option>
+            </select>
+          </div>
+
+          <!-- Meetings Grid Container -->
+          <div id="host-meetings-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <!-- Dynamic cards injected via js/host.js -->
+          </div>
+
+          <!-- Master Meetings Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-purple-50/70 border-b border-slate-200 text-[10px] uppercase font-black text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Meeting Directive & ID</th>
+                  <th class="px-4 py-3">Organizer & Role</th>
+                  <th class="px-4 py-3">Date, Time & Platform</th>
+                  <th class="px-4 py-3">Target Zone & Attendees</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Sovereign Actions</th>
+                </tr>
+              </thead>
+              <tbody id="host-meetings-table-body">
+                <!-- Injected via js/host.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= 7. GLOBAL AUDIT LEDGER PANEL ================= -->
+      <section id="host-panel-audit" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 rounded-3xl border border-slate-200 bg-white/95 shadow-lg">
+          
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase text-slate-700 bg-slate-100 px-2 py-0.5 rounded">Cryptographic Ledger</span>
+              <h2 class="text-xl font-black text-slate-900 font-heading mt-1">
+                Global Platform Audit Ledger
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Immutable activity logs recording every configuration, zone transfer, promo verification, and ticket resolution across all tiers.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3" id="host-audit-ledger-container">
+            <!-- Injected via js/host.js -->
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-amber-200 bg-white/70 mt-auto">
+    <p>© 2026 Go to a TRIP Expeditions Ltd. • Sovereign Host & Apex Governing Board • End-to-End Cryptographic Security</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/host.js"></script>
+</body>
+</html>

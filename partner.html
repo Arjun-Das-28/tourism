@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorized Rooms & Travel Partner Operations Portal — Go to a TRIP</title>
+  <meta name="description" content="Authorized Rooms and Travel Partner Operations Command Center for Go to a TRIP. Manage room reservations, travel bookings, confirm check-in/checkout, pick-up/drop, view weekly earnings, and report issues." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            sky: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom Light Blue Glassy Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white relative bg-gradient-to-br from-sky-50 via-cyan-50 to-blue-100 text-slate-800 min-h-screen">
+
+  <!-- Ambient Light Blue Luminous Glow Blobs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- ================= TOP PARTNER COMMAND BAR ================= -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 border-b border-sky-400/40 text-white shadow-lg backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Partner Designation -->
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/40 p-[2px] shadow-lg shadow-sky-950/20 group-hover:scale-105 transition-transform duration-300 backdrop-blur-md">
+            <div class="w-full h-full bg-white rounded-2xl flex items-center justify-center">
+              <i class="fa-solid fa-om text-lg text-sky-600 group-hover:rotate-12 transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="brand-stylish-logo text-xl text-white font-black drop-shadow">
+                Go to a <span class="text-cyan-200 font-black tracking-widest">TRIP</span>
+              </span>
+              <span id="partner-header-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 shadow-sm">
+                🏨 Room Partner
+              </span>
+              <span id="partner-header-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-400 text-emerald-950 shadow-sm flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-pulse"></span> Active
+              </span>
+            </div>
+            <span id="partner-header-business-name" class="text-xs text-sky-100 font-bold block -mt-0.5">
+              Taj Tirupati Luxury Suites • Tirupati Divine Hub
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Quick Operational Metrics & User Profile -->
+      <div class="flex items-center gap-3">
+        <!-- Live Weekly Earnings Pill -->
+        <div class="hidden md:flex items-center gap-2 bg-white/15 border border-white/30 px-3.5 py-1.5 rounded-xl backdrop-blur-md shadow-sm">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs shadow-inner">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <span class="text-[9px] uppercase font-bold text-sky-100 block">Weekly Payout Pool</span>
+            <span id="header-weekly-earnings" class="text-xs font-black text-white">₹1,48,500</span>
+          </div>
+        </div>
+
+        <!-- Quick Switch Between Room and Travel Partner for instant testing -->
+        <button onclick="window.quickTogglePartnerRole()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[11px] font-black transition border border-white/40 shadow-sm" title="Toggle between Room Partner and Travel Partner">
+          <i class="fa-solid fa-repeat text-cyan-200"></i>
+          <span id="quick-toggle-role-text">Switch to Travel Partner ➔</span>
+        </button>
+
+        <!-- Partner Logout / Exit -->
+        <button onclick="window.handlePartnerLogout()" class="p-2 rounded-xl bg-rose-500/80 hover:bg-rose-600 text-white text-xs font-bold transition shadow-sm" title="Sign Out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN LAYOUT: SIDEBAR + CONTENT ================= -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ================= SIDEBAR NAVIGATION ================= -->
+      <aside class="lg:col-span-3 space-y-4">
+        
+        <!-- Partner Business Profile Card -->
+        <div class="glass-panel p-5 rounded-3xl border border-sky-200 shadow-xl bg-white/95 text-slate-800 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-sky-200/40 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+          
+          <div class="flex items-center gap-3 mb-4">
+            <div id="partner-avatar-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-500 text-white flex items-center justify-center text-xl shadow-lg flex-shrink-0">
+              <i class="fa-solid fa-hotel"></i>
+            </div>
+            <div>
+              <h2 id="partner-card-name" class="text-sm font-black text-slate-900 leading-tight">Taj Tirupati Luxury Suites</h2>
+              <span id="partner-card-category" class="text-[10px] text-sky-700 font-bold uppercase tracking-wider block mt-0.5">🏨 Room Partner</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs border-t border-sky-100 pt-3 text-slate-600">
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-slate-500">Partner ID:</span>
+              <span id="partner-card-id" class="font-bold text-slate-900">PTR-ROOM-8821</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-slate-500">Zone / Hub:</span>
+              <span id="partner-card-zone" class="font-bold text-sky-700">Tirupati & Rayalaseema</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-slate-500">Verification:</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                ✓ Govt Verified
+              </span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-slate-500">Payout Mode:</span>
+              <span id="partner-card-payout" class="font-bold text-slate-900">Auto Weekly (HDFC)</span>
+            </div>
+
+            <!-- Operational Status Selector -->
+            <div class="mt-3 pt-3 border-t border-sky-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] uppercase font-black tracking-wider text-slate-700">⚡ My Status:</span>
+                <span id="partner-card-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase border bg-emerald-100 text-emerald-900 border-emerald-300">
+                  🟢 Active
+                </span>
+              </div>
+              <div class="relative">
+                <select id="partner-status-select" onchange="window.handlePartnerStatusChange(this.value)" class="w-full glass-input rounded-xl px-3 py-2 text-xs font-black text-slate-900 outline-none border border-sky-300 focus:border-sky-600 bg-white shadow-sm cursor-pointer transition">
+                  <option value="active">🟢 Active</option>
+                </select>
+              </div>
+              <p id="partner-status-desc-text" class="text-[10px] text-slate-500 font-medium">Open for tourist bookings & check-ins.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs Menu -->
+        <nav class="glass-panel p-3 rounded-3xl border border-sky-200 shadow-xl bg-white/95 space-y-1.5">
+          <button onclick="window.switchPartnerTab('overview')" id="partner-tab-btn-overview" class="partner-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-black transition text-left bg-gradient-to-r from-sky-600 to-cyan-600 text-white shadow-md">
+            <i class="fa-solid fa-chart-line text-sm"></i>
+            <span>Dashboard & Weekly Revenue</span>
+          </button>
+
+          <button onclick="window.switchPartnerTab('bookings')" id="partner-tab-btn-bookings" class="partner-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition text-left text-slate-700 hover:bg-sky-50">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-calendar-check text-sky-600 text-sm"></i>
+              <span id="partner-nav-bookings-title">Room Bookings Manifest</span>
+            </div>
+            <span id="partner-bookings-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800">4 Active</span>
+          </button>
+
+          <button onclick="window.switchPartnerTab('inventory')" id="partner-tab-btn-inventory" class="partner-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition text-left text-slate-700 hover:bg-sky-50">
+            <i class="fa-solid fa-layer-group text-sky-600 text-sm"></i>
+            <span id="partner-nav-inventory-title">Room Categories & Tariffs</span>
+          </button>
+
+          <button onclick="window.switchPartnerTab('issues')" id="partner-tab-btn-issues" class="partner-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition text-left text-slate-700 hover:bg-sky-50">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-circle-exclamation text-amber-500 text-sm"></i>
+              <span>Report Issues & Support</span>
+            </div>
+            <span id="partner-issues-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800">1 Open</span>
+          </button>
+
+          <button onclick="window.switchPartnerTab('profile')" id="partner-tab-btn-profile" class="partner-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition text-left text-slate-700 hover:bg-sky-50">
+            <i class="fa-solid fa-building-columns text-sky-600 text-sm"></i>
+            <span>Banking & Verification</span>
+          </button>
+        </nav>
+
+        <!-- New Partner Registration Banner -->
+        <div class="p-4 rounded-3xl bg-gradient-to-br from-cyan-600 to-sky-700 text-white shadow-lg text-xs space-y-2 text-left">
+          <span class="text-[10px] font-black text-cyan-200 uppercase tracking-wider block">Authorized Vendor Program</span>
+          <h3 class="font-extrabold text-sm">Register New Property or Vehicle Fleet</h3>
+          <p class="text-[11px] text-sky-100 font-medium">Expand your partnership with 100% guaranteed weekly escrow settlement.</p>
+          <button onclick="window.openPartnerRegisterModal()" class="w-full py-2.5 rounded-xl bg-white hover:bg-sky-50 text-sky-900 font-black text-xs shadow transition mt-1">
+            + Register New Partner
+          </button>
+        </div>
+
+      </aside>
+
+      <!-- ================= MAIN CONTENT PANELS ================= -->
+      <main class="lg:col-span-9 space-y-6">
+
+        <!-- ================= 1. DASHBOARD & WEEKLY REVENUE PANEL ================= -->
+        <section id="partner-panel-overview" class="space-y-6">
+          
+          <!-- Top Welcome Banner -->
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-sky-200 bg-white/95 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    🟢 Live Settlement Cycle Active
+                  </span>
+                  <span class="text-xs text-slate-400 font-bold">• Current Week: Aug 18 – Aug 24, 2026</span>
+                </div>
+                <h1 id="overview-welcome-title" class="text-2xl sm:text-3xl font-black text-slate-950 font-heading mt-1">
+                  Taj Tirupati Luxury Suites Dashboard
+                </h1>
+                <p id="overview-welcome-subtitle" class="text-xs text-slate-500 font-medium mt-1">
+                  Manage active guest check-ins, verify customer room vouchers, and track weekly earnings.
+                </p>
+              </div>
+
+              <!-- Quick Action Button -->
+              <div class="flex items-center gap-2">
+                <button onclick="window.switchPartnerTab('bookings')" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow-md transition flex items-center gap-2">
+                  <i class="fa-solid fa-list-check"></i> Manage Bookings
+                </button>
+                <button onclick="window.openReportIssueModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-black shadow-md transition flex items-center gap-2">
+                  <i class="fa-solid fa-circle-question"></i> Report Issue
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partner Operational Status & Live Availability Bar -->
+          <div class="glass-panel p-4 sm:p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-black shadow-inner">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black text-slate-900 uppercase tracking-wide">My Live Operational Status:</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-medium">Broadcasted live to Operations Managers and passenger booking manifests</p>
+              </div>
+            </div>
+            <div id="overview-status-chips-container" class="flex flex-wrap items-center gap-2">
+              <!-- Injected dynamically for Room vs Travel Partner -->
+            </div>
+          </div>
+
+          <!-- 4 Core Weekly Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            
+            <!-- Card 1: Total Weekly Revenue -->
+            <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Weekly Net Earnings</span>
+                <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-black">
+                  <i class="fa-solid fa-indian-rupee-sign"></i>
+                </span>
+              </div>
+              <h3 id="stat-weekly-earnings" class="text-2xl font-black text-slate-900">₹1,48,500</h3>
+              <span class="text-[10px] text-emerald-600 font-bold mt-1 block">
+                <i class="fa-solid fa-arrow-trend-up"></i> +18.4% vs last week
+              </span>
+            </div>
+
+            <!-- Card 2: Total Bookings Count -->
+            <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md">
+              <div class="flex items-center justify-between mb-2">
+                <span id="stat-booking-label" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Rooms Booked This Week</span>
+                <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm font-black">
+                  <i class="fa-solid fa-bed"></i>
+                </span>
+              </div>
+              <h3 id="stat-weekly-bookings-count" class="text-2xl font-black text-slate-900">14 Bookings</h3>
+              <span id="stat-booking-subtext" class="text-[10px] text-sky-600 font-bold mt-1 block">
+                32 Total Guest Nights
+              </span>
+            </div>
+
+            <!-- Card 3: Active In-Service / Checked-In -->
+            <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md">
+              <div class="flex items-center justify-between mb-2">
+                <span id="stat-active-service-label" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Active Stays (Checked-In)</span>
+                <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-black">
+                  <i class="fa-solid fa-key"></i>
+                </span>
+              </div>
+              <h3 id="stat-active-service-count" class="text-2xl font-black text-slate-900">4 Active</h3>
+              <span class="text-[10px] text-blue-600 font-bold mt-1 block">
+                🟢 Live in property right now
+              </span>
+            </div>
+
+            <!-- Card 4: Next Payout Settlement -->
+            <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Upcoming Settlement</span>
+                <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-black">
+                  <i class="fa-solid fa-building-columns"></i>
+                </span>
+              </div>
+              <h3 class="text-2xl font-black text-slate-900">Monday, Aug 25</h3>
+              <span class="text-[10px] text-slate-500 font-bold mt-1 block">
+                Direct NEFT / RTGS to HDFC Bank
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Weekly Day-by-Day Revenue Breakdown Bar Chart -->
+          <div class="glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-100 pb-3">
+              <div>
+                <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">
+                  <i class="fa-solid fa-chart-column text-sky-600"></i> Weekly Revenue & Volume Manifest (Aug 18 – Aug 24)
+                </h3>
+                <p class="text-xs text-slate-500 font-medium">Daily net payouts credited automatically on service completion</p>
+              </div>
+              <span class="text-xs font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+                Weekly Escrow Total: ₹1,48,500
+              </span>
+            </div>
+
+            <!-- Visual Day Bars Grid -->
+            <div id="weekly-days-grid" class="grid grid-cols-7 gap-2 pt-2"></div>
+          </div>
+
+          <!-- Quick Access Bookings Preview -->
+          <div class="glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+              <h3 id="overview-recent-bookings-title" class="text-sm font-black text-slate-900 uppercase tracking-wider">
+                <i class="fa-solid fa-bell text-sky-600"></i> Today's Critical Check-In / Service Directives
+              </h3>
+              <button onclick="window.switchPartnerTab('bookings')" class="text-xs font-bold text-sky-600 hover:text-sky-700">
+                View All Manifest ➔
+              </button>
+            </div>
+            
+            <div id="overview-recent-bookings-list" class="space-y-3"></div>
+          </div>
+
+        </section>
+
+        <!-- ================= 2. BOOKINGS & SERVICE MANIFEST PANEL ================= -->
+        <section id="partner-panel-bookings" class="hidden space-y-6">
+          
+          <!-- Header and Filter Toolbar -->
+          <div class="glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 id="bookings-panel-heading" class="text-xl font-black text-slate-950 font-heading">
+                  Room Reservations & Guest Check-In Manifest
+                </h2>
+                <p class="text-xs text-slate-500 font-medium mt-0.5">
+                  Click any customer name to inspect their authorized service ticket (shows role-segregated payments only).
+                </p>
+              </div>
+
+              <!-- Status Filters -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="window.filterPartnerBookings('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-xl text-xs font-black bg-sky-600 text-white shadow transition">
+                  All (4)
+                </button>
+                <button onclick="window.filterPartnerBookings('scheduled')" id="filter-btn-scheduled" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">
+                  ⏳ Pending
+                </button>
+                <button onclick="window.filterPartnerBookings('in_progress')" id="filter-btn-in_progress" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">
+                  🟢 Active Stay
+                </button>
+                <button onclick="window.filterPartnerBookings('completed')" id="filter-btn-completed" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">
+                  ✓ Completed
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookings Roster Cards & Master Table Container -->
+          <div id="partner-bookings-container" class="space-y-4"></div>
+
+        </section>
+
+        <!-- ================= 3. INVENTORY & TARIFFS PANEL ================= -->
+        <section id="partner-panel-inventory" class="hidden space-y-6">
+          
+          <div class="glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-100 pb-3">
+              <div>
+                <h2 id="inventory-panel-title" class="text-xl font-black text-slate-950 font-heading">
+                  Room Categories & Contracted Tariffs
+                </h2>
+                <p class="text-xs text-slate-500 font-medium">Current active contracted room blocks and rates with Go to a TRIP</p>
+              </div>
+              <button onclick="alert('Contracted inventory rates are synchronized with Zonal Admin. To request tariff modifications, use the Report Issue section.')" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-black transition">
+                <i class="fa-solid fa-sliders"></i> Request Rate Adjustment
+              </button>
+            </div>
+
+            <div id="partner-inventory-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2"></div>
+          </div>
+
+        </section>
+
+        <!-- ================= 4. REPORT ISSUES & SUPPORT PANEL ================= -->
+        <section id="partner-panel-issues" class="hidden space-y-6">
+          
+          <div class="glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-100 pb-3">
+              <div>
+                <h2 class="text-xl font-black text-slate-950 font-heading">
+                  Partner Dispute & Operational Issue Reporting
+                </h2>
+                <p class="text-xs text-slate-500 font-medium">Direct escalation channel to Zonal Administrators and Regional Operations Managers</p>
+              </div>
+              <button onclick="window.openReportIssueModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-black text-xs shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Submit New Issue
+              </button>
+            </div>
+
+            <!-- Issues List -->
+            <div id="partner-issues-container" class="space-y-3 pt-2"></div>
+          </div>
+
+        </section>
+
+        <!-- ================= 5. PARTNER PROFILE & BANKING PANEL ================= -->
+        <section id="partner-panel-profile" class="hidden space-y-6">
+          
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-sky-200 bg-white/95 shadow-xl space-y-6">
+            <div class="border-b border-sky-100 pb-4">
+              <h2 class="text-xl font-black text-slate-950 font-heading">Authorized Partner Profile & Banking Settlement</h2>
+              <p class="text-xs text-slate-500 font-medium">Verified credentials and payout accounts for weekly escrow transfers</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Business Profile -->
+              <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3 text-xs">
+                <span class="text-[11px] font-black text-sky-950 uppercase tracking-wider block border-b border-sky-200/80 pb-2">
+                  <i class="fa-solid fa-building"></i> Commercial Entity Information
+                </span>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Business / Entity Name</label>
+                  <span id="profile-biz-name" class="font-black text-slate-900 block text-sm">Taj Tirupati Luxury Suites</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Proprietor / Managing Partner</label>
+                  <span id="profile-owner-name" class="font-bold text-slate-800 block">K. Sreenivasa Rao</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">GSTIN / Business Registration</label>
+                  <span id="profile-gstin" class="font-mono font-bold text-slate-800 block">37AAACT1982K1Z5</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Official Contact & Emergency WhatsApp</label>
+                  <span id="profile-contact" class="font-bold text-slate-800 block">+91 98480 22334 (partner@tajtirupati.com)</span>
+                </div>
+              </div>
+
+              <!-- Banking & Weekly Payout Details -->
+              <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs">
+                <span class="text-[11px] font-black text-emerald-950 uppercase tracking-wider block border-b border-emerald-200/80 pb-2">
+                  <i class="fa-solid fa-building-columns"></i> Weekly Escrow Settlement Bank
+                </span>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Bank Name</label>
+                  <span id="profile-bank-name" class="font-black text-slate-900 block text-sm">HDFC Bank Limited</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Account Number (Masked)</label>
+                  <span id="profile-bank-acc" class="font-mono font-bold text-slate-800 block">•••• •••• 9924</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">IFSC Code</label>
+                  <span id="profile-bank-ifsc" class="font-mono font-bold text-slate-800 block">HDFC0001842</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-500">Settlement Frequency</label>
+                  <span class="font-bold text-emerald-800 block">Automated Weekly (Every Monday 09:00 AM IST)</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+
+  <!-- ================= MODALS & POPUPS ================= -->
+
+  <!-- 1. CUSTOMER TICKET DOSSIER MODAL (ROLE-SEGREGATED PAYMENTS) -->
+  <div id="partner-ticket-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4 overflow-y-auto hidden">
+    <div id="partner-ticket-modal-content" class="w-full max-w-xl my-auto"></div>
+  </div>
+
+  <!-- 2. SERVICE CONFIRMATION MODAL (CHECK-IN / CHECK-OUT / PICK-UP / DROP) -->
+  <div id="partner-confirm-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4 overflow-y-auto hidden">
+    <div id="partner-confirm-modal-content" class="w-full max-w-md my-auto"></div>
+  </div>
+
+  <!-- 3. REPORT NEW ISSUE MODAL -->
+  <div id="partner-issue-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4 overflow-y-auto hidden">
+    <div id="partner-issue-modal-content" class="w-full max-w-md my-auto"></div>
+  </div>
+
+  <!-- 4. NEW PARTNER REGISTRATION MODAL -->
+  <div id="partner-register-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="glass-panel p-6 sm:p-8 rounded-3xl border-2 border-sky-400 bg-white/98 shadow-2xl text-slate-900 max-w-lg w-full my-auto text-left relative">
+      <button onclick="window.closePartnerRegisterModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 absolute top-4 right-4 font-bold text-sm">✕</button>
+      
+      <div class="flex items-center gap-3 mb-4 border-b border-sky-100 pb-3">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-sky-200 p-[2px] shadow-md flex-shrink-0">
+          <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-om"></i>
+          </div>
+        </div>
+        <div>
+          <span class="brand-stylish-logo text-xl font-black text-slate-950 block leading-tight">
+            Go to a <span class="text-sky-600 font-black">TRIP</span>
+          </span>
+          <h3 class="text-xs font-black text-slate-700">Authorized Partner Registration</h3>
+          <span class="text-[9px] text-sky-700 font-bold uppercase tracking-wider">Rooms • Hospitality • Travel & Fleet</span>
+        </div>
+      </div>
+
+      <form onsubmit="window.handlePartnerRegisterSubmit(event)" class="space-y-3.5 text-xs">
+        
+        <!-- Partner Type Switcher -->
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Select Partner Classification *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-sky-200 bg-sky-50/70 cursor-pointer font-bold hover:border-sky-500 transition">
+              <input type="radio" name="reg-partner-type" value="room" checked onchange="document.getElementById('modal-travel-subtype-box').classList.add('hidden')" class="text-sky-600" />
+              <span>🏨 Room & Hotel Partner</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-amber-200 bg-amber-50/70 cursor-pointer font-bold hover:border-amber-500 transition">
+              <input type="radio" name="reg-partner-type" value="travel" onchange="document.getElementById('modal-travel-subtype-box').classList.remove('hidden')" class="text-amber-600" />
+              <span>🚕 Travel & Fleet Partner</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Travel Partner Sub-Type in Modal -->
+        <div id="modal-travel-subtype-box" class="hidden space-y-1.5 p-3 rounded-2xl bg-amber-50/80 border-2 border-amber-300">
+          <label class="block text-[10px] uppercase font-black text-amber-950">Travel Partner Operating Mode *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-amber-200 cursor-pointer font-bold text-[11px] text-slate-800 hover:border-amber-400 transition">
+              <input type="radio" name="reg-travel-subtype" value="individual" checked class="text-amber-600" />
+              <span>👤 Individual Driver</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-amber-200 cursor-pointer font-bold text-[11px] text-slate-800 hover:border-amber-400 transition">
+              <input type="radio" name="reg-travel-subtype" value="agency" class="text-amber-600" />
+              <span>🏢 Fleet Agency</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Business / Property / Fleet Name *</label>
+          <input type="text" id="reg-biz-name" placeholder="e.g. Srikalahasti Royal Heritage Suites" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Proprietor / Manager Name *</label>
+            <input type="text" id="reg-owner-name" placeholder="e.g. V. Ramesh Reddy" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Operating Zone / Hub *</label>
+            <select id="reg-zone" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="Tirupati & Rayalaseema">Tirupati & Rayalaseema</option>
+              <option value="Visakhapatnam & Coastal">Visakhapatnam & Coastal</option>
+              <option value="Amaravati & Central">Amaravati & Central</option>
+              <option value="All Andhra Pradesh & South">All Andhra Pradesh & South</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Official Email *</label>
+            <input type="email" id="reg-email" placeholder="contact@property.com" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" id="reg-phone" placeholder="+91 98490 11223" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">GSTIN / Registration No. *</label>
+            <input type="text" id="reg-gstin" placeholder="37AAAAA0000A1Z5" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500 uppercase" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Bank Name & Account No. *</label>
+            <input type="text" id="reg-bank" placeholder="HDFC Bank - 501002938192" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white font-black text-xs shadow-lg transition mt-2">
+          ✓ Complete Partner Registration & Authorization
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- QRCode.js Library for Valid Scannable Ticket QR Code Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/partner.js"></script>
+</body>
+</html>

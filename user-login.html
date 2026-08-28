@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourist & Traveler Sign In | Go to a TRIP</title>
+  <meta name="description" content="Sign in or register for Go to a TRIP to access exclusive Vedic discounts, manage bookings, and view verified digital e-tickets." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              900: '#0c4a6e',
+            },
+            royal: {
+              gold: '#d97706',
+              amber: '#b45309',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .tourist-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .auth-tab-btn.active {
+      background: #ffffff !important;
+      color: #0284c7 !important;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f7ff] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient Glow Backgrounds -->
+  <div class="tourist-glow bg-sky-400 -top-32 -left-32"></div>
+  <div class="tourist-glow bg-cyan-300 -bottom-32 -right-32"></div>
+
+  <!-- Header Navigation -->
+  <header class="w-full bg-white/90 backdrop-blur-xl border-b border-sky-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-600 to-blue-700 text-white flex items-center justify-center text-xl shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-om"></i>
+        </div>
+        <div>
+          <span class="brand-stylish-logo text-xl text-slate-950 font-black">
+            Go to a <span class="brand-trip-styled">TRIP</span>
+          </span>
+          <span class="text-[9px] tracking-widest text-sky-800 block -mt-0.5 font-black uppercase">Traveler & Tourist Portal</span>
+        </div>
+      </a>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Staff Gateway Switch Link -->
+        <a href="agent-login.html" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-black text-slate-700 hover:text-amber-700 flex items-center gap-1.5 transition shadow-sm border border-slate-200 bg-white/80" title="Go to Staff / Partner Gateway">
+          <i class="fa-solid fa-user-shield text-amber-600"></i>
+          <span class="hidden sm:inline">Staff & Host Gateway</span>
+        </a>
+
+        <!-- Back to Home -->
+        <a href="index.html" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-black text-sky-900 hover:text-sky-700 transition flex items-center gap-1.5 shadow-sm border border-sky-200 bg-sky-50">
+          <i class="fa-solid fa-house text-sky-600"></i>
+          <span class="hidden sm:inline">Back to Tours</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Login / Register View -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex items-center justify-center">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center">
+      
+      <!-- Left Value Proposition Column -->
+      <div class="lg:col-span-6 space-y-6 text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 border border-sky-300 text-sky-950 text-xs font-extrabold shadow-sm">
+          <i class="fa-solid fa-sparkles text-sky-600"></i> Incredible India Sacred & Heritage Expeditions
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 font-heading tracking-tight leading-tight">
+          Your Gateway to Luxury Indian Journeys
+        </h1>
+
+        <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+          Sign in to your traveler account to manage your sacred circuit bookings, download QR-verified digital e-tickets, and access exclusive festival promo discounts.
+        </p>
+
+        <!-- Feature Highlights Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          <div class="p-3.5 rounded-2xl bg-white/90 border border-sky-200 shadow-sm flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0 font-black">
+              <i class="fa-solid fa-qrcode"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Verified QR E-Tickets</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Direct entry at temple darshans and resort check-ins.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/90 border border-sky-200 shadow-sm flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs flex-shrink-0 font-black">
+              <i class="fa-solid fa-tags"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Vedic Promo Codes</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Apply verified discount vouchers up to 25% OFF.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/90 border border-sky-200 shadow-sm flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0 font-black">
+              <i class="fa-solid fa-heart"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Saved Wishlist</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Compare itineraries across all 5 regional hubs.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/90 border border-sky-200 shadow-sm flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xs flex-shrink-0 font-black">
+              <i class="fa-solid fa-shield-check"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">256-Bit Escrow Security</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Encrypted payment gateway with instant refund guarantee.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Auth Box Column -->
+      <div class="lg:col-span-6 w-full max-w-md mx-auto">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border-2 border-sky-300 bg-white/98 shadow-2xl relative text-left">
+          
+          <!-- Tab Switcher (Sign In vs Register) -->
+          <div class="flex p-1 rounded-2xl bg-sky-100/70 mb-5 border border-sky-200">
+            <button type="button" onclick="switchUserAuthTab('login')" id="btn-tab-login" class="auth-tab-btn active flex-1 py-2.5 rounded-xl text-xs font-black text-sky-800 transition">
+              🔐 Sign In
+            </button>
+            <button type="button" onclick="switchUserAuthTab('signup')" id="btn-tab-signup" class="auth-tab-btn flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              ✨ New Traveler Register
+            </button>
+          </div>
+
+          <!-- SIGN IN FORM -->
+          <div id="view-user-login">
+            <div class="mb-4">
+              <h3 class="text-xl font-black text-slate-900 font-heading">Sign In to Your Journey</h3>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Access your e-tickets and active bookings</p>
+            </div>
+
+            <form onsubmit="handleUserLogin(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Email or Mobile Number *</label>
+                <div class="relative">
+                  <input type="text" id="user-login-email" placeholder="e.g. traveler@example.com" required class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500 shadow-sm" />
+                  <i class="fa-solid fa-envelope absolute left-3 top-3 text-xs text-slate-400"></i>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[10px] uppercase font-bold text-slate-600">Password *</label>
+                  <a href="#" onclick="alert('Password reset link sent to your registered email.')" class="text-[10px] text-sky-600 hover:underline font-bold">
+                    Forgot password?
+                  </a>
+                </div>
+                <div class="relative">
+                  <input type="password" id="user-login-password" placeholder="••••••••" required class="w-full glass-input rounded-xl pl-9 pr-10 py-2.5 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500 shadow-sm" />
+                  <i class="fa-solid fa-lock absolute left-3 top-3 text-xs text-slate-400"></i>
+                  <button type="button" onclick="togglePasswordVisibility('user-login-password', this)" class="absolute right-3 top-3 text-slate-400 hover:text-slate-700 text-xs">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-0.5">
+                <label class="flex items-center gap-2 cursor-pointer text-slate-600">
+                  <input type="checkbox" id="user-remember-me" checked class="w-3.5 h-3.5 text-sky-600 rounded" />
+                  <span class="font-bold">Keep me signed in</span>
+                </label>
+              </div>
+
+              <button type="submit" id="user-login-submit-btn" class="w-full py-3.5 rounded-2xl glass-btn-primary text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Account
+              </button>
+            </form>
+
+            <!-- Social Alternative Sign-In -->
+            <div class="mt-5 pt-4 border-t border-sky-100 text-center">
+              <span class="text-[10px] text-slate-400 uppercase font-black tracking-wider block mb-2.5">Or sign in with</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="handleSocialLogin('Google')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition shadow-sm bg-white">
+                  <i class="fa-brands fa-google text-red-500"></i> Google
+                </button>
+                <button type="button" onclick="handleSocialLogin('Mobile OTP')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition shadow-sm bg-white">
+                  <i class="fa-solid fa-mobile-screen text-sky-600"></i> Mobile OTP
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIGN UP / REGISTER FORM -->
+          <div id="view-user-signup" class="hidden">
+            <div class="mb-4">
+              <h3 class="text-xl font-black text-slate-900 font-heading">Create Traveler Account</h3>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Join thousands of verified explorers</p>
+            </div>
+
+            <form onsubmit="handleUserRegister(event)" class="space-y-3">
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Full Name *</label>
+                <input type="text" id="reg-name" placeholder="e.g. Ranganathan Sundaram" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Email Address *</label>
+                  <input type="email" id="reg-email" placeholder="name@example.com" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Mobile Number *</label>
+                  <input type="tel" id="reg-phone" placeholder="+91 98480 00000" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Nationality *</label>
+                <select id="reg-nationality" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+                  <option value="Indian" selected>🇮🇳 Indian</option>
+                  <option value="American">🇺🇸 American</option>
+                  <option value="British">🇬🇧 British</option>
+                  <option value="Canadian">🇨🇦 Canadian</option>
+                  <option value="Australian">🇦🇺 Australian</option>
+                  <option value="Other">🌏 Other International</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Create Password *</label>
+                  <input type="password" id="reg-password" placeholder="••••••••" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Confirm Password *</label>
+                  <input type="password" id="reg-confirm-password" placeholder="••••••••" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500" />
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-600">
+                  <input type="checkbox" required checked class="w-3.5 h-3.5 text-sky-600 rounded mt-0.5" />
+                  <span>I accept the <a href="#" class="text-sky-600 font-bold underline">Terms & Conditions</a> and privacy policy.</span>
+                </label>
+              </div>
+
+              <button type="submit" id="user-register-submit-btn" class="w-full py-3 rounded-2xl glass-btn-primary text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 mt-1">
+                <i class="fa-solid fa-user-plus"></i> Create Traveler Account
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-sky-100 bg-white/60">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 Go to a TRIP Expeditions Ltd. • Incredible India Sacred Journeys</p>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="hover:text-sky-600 font-bold">Home</a>
+        <span>•</span>
+        <a href="partner-login.html" class="hover:text-amber-600 font-bold">🏨/🚕 Partner Sign In</a>
+        <span>•</span>
+        <a href="agent-login.html" class="hover:text-amber-600 font-bold">Staff Gateway</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    function switchUserAuthTab(tab) {
+      const loginView = document.getElementById("view-user-login");
+      const signupView = document.getElementById("view-user-signup");
+      const btnLogin = document.getElementById("btn-tab-login");
+      const btnSignup = document.getElementById("btn-tab-signup");
+
+      if (tab === "login") {
+        loginView.classList.remove("hidden");
+        signupView.classList.add("hidden");
+        btnLogin.className = "auth-tab-btn active flex-1 py-2.5 rounded-xl text-xs font-black text-sky-800 transition";
+        btnSignup.className = "auth-tab-btn flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        loginView.classList.add("hidden");
+        signupView.classList.remove("hidden");
+        btnSignup.className = "auth-tab-btn active flex-1 py-2.5 rounded-xl text-xs font-black text-sky-800 transition";
+        btnLogin.className = "auth-tab-btn flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === "password") {
+        input.type = "text";
+        btnEl.innerHTML = `<i class="fa-regular fa-eye-slash text-sky-600"></i>`;
+      } else {
+        input.type = "password";
+        btnEl.innerHTML = `<i class="fa-regular fa-eye"></i>`;
+      }
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const loginId = document.getElementById("user-login-email").value.trim();
+      const password = document.getElementById("user-login-password").value;
+
+      if (!loginId || !password) {
+        showToast("❌ Please fill in all required fields!", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("user-login-submit-btn");
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Signing In...`;
+      submitBtn.disabled = true;
+
+      // Extract Name from email if possible
+      let userName = "Ranganathan Sundaram";
+      if (loginId.includes("@")) {
+        const localPart = loginId.split("@")[0].replace(/[._-]/g, " ");
+        userName = localPart.replace(/\b\w/g, l => l.toUpperCase());
+      }
+
+      const touristUser = {
+        name: userName,
+        email: loginId.includes("@") ? loginId : `${loginId}@traveler.in`,
+        phone: loginId.includes("@") ? "+91 98480 12345" : loginId,
+        role: "tourist",
+        tier: "Royal Maharaja Explorer",
+        nationality: "Indian",
+        memberSince: "August 2026",
+        authenticatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem("gotoatrip_auth_user", JSON.stringify(touristUser));
+
+      showToast(`✓ Welcome back, ${touristUser.name}!`, "success");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 700);
+    }
+
+    function handleUserRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const nationality = document.getElementById("reg-nationality").value;
+      const pass = document.getElementById("reg-password").value;
+      const confirmPass = document.getElementById("reg-confirm-password").value;
+
+      if (pass !== confirmPass) {
+        showToast("❌ Passwords do not match!", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("user-register-submit-btn");
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...`;
+      submitBtn.disabled = true;
+
+      const newUser = {
+        name: name,
+        email: email,
+        phone: phone,
+        role: "tourist",
+        tier: "Royal Explorer",
+        nationality: nationality,
+        memberSince: "August 2026",
+        authenticatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem("gotoatrip_auth_user", JSON.stringify(newUser));
+
+      showToast(`✓ Account created successfully! Welcome, ${name}.`, "success");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 700);
+    }
+
+    function handleSocialLogin(provider) {
+      const demoUser = {
+        name: provider === "Google" ? "Aditi Deshmukh" : "Vikramaditya Sharma",
+        email: provider === "Google" ? "aditi.deshmukh@gmail.com" : "vikram.mobile@otp.in",
+        phone: "+91 98490 55443",
+        role: "tourist",
+        tier: "Gold Verified Traveler",
+        nationality: "Indian",
+        memberSince: "August 2026",
+        authenticatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem("gotoatrip_auth_user", JSON.stringify(demoUser));
+      showToast(`✓ Signed in via ${provider} as ${demoUser.name}!`, "success");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 600);
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className = `p-3.5 rounded-2xl text-xs font-black shadow-2xl flex items-center gap-2 border transition-all duration-300 transform translate-y-2 pointer-events-auto ${
+        type === "success" ? "bg-emerald-600 text-white border-emerald-400" :
+        type === "error" ? "bg-rose-600 text-white border-rose-400" :
+        "bg-sky-900 text-white border-sky-700"
+      }`;
+      toast.innerHTML = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove("translate-y-2");
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

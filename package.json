@@ -1,0 +1,21 @@
+{
+  "name": "go-to-a-trip-tourism",
+  "version": "1.0.0",
+  "description": "Go to a TRIP - Andhra Pradesh & South India Pilgrim & Cultural Tourism Ecosystem",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static build ready'",
+    "start": "python server.py",
+    "dev": "python server.py 5500"
+  },
+  "keywords": [
+    "tourism",
+    "andhra-pradesh",
+    "travel",
+    "hotel",
+    "darshan",
+    "booking"
+  ],
+  "author": "Go to a TRIP Team",
+  "license": "MIT"
+}

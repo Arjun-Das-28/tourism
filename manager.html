@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Manager Control Deck | Go to a TRIP</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome 6 Pro CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Core App Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Manager Left Sidebar Menu Overrides */
+    .manager-tab-btn {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .manager-tab-btn:hover:not(.active) {
+      background-color: #f0f9ff;
+      color: #0284c7;
+      transform: translateX(4px);
+    }
+    .manager-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+      transform: translateX(4px);
+    }
+    .manager-tab-btn.active .tab-icon-box {
+      background-color: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+    .manager-tab-btn.active .tab-badge-custom {
+      background-color: #ffffff !important;
+      color: #0284c7 !important;
+    }
+    .manager-badge-live {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f7ff] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Ambient Glow Background -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- ================= TOP EXECUTIVE MANAGER BAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-2xl border-b border-sky-200 shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand & Deck Title -->
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-sky-100 border border-sky-300 p-[2px] shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center">
+              <i class="fa-solid fa-om text-lg group-hover:rotate-12 transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="brand-stylish-logo text-lg font-black text-slate-950">
+                Go to a <span class="text-sky-600 font-black tracking-wider">TRIP</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 font-black text-[10px] uppercase tracking-wider">
+                Operations Control Deck
+              </span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 manager-badge-live"></span> System Operational • Andhra Pradesh & South India Hub
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Manager Profile & Logout -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Manager Profile & Logout -->
+        <div class="flex items-center gap-2">
+          <div id="manager-profile-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 text-white flex items-center justify-center font-black text-xs shadow">
+            VV
+          </div>
+          <div class="hidden sm:block text-left">
+            <span id="manager-profile-name" class="text-xs font-black text-slate-900 block leading-tight">Vikramaditya Verma</span>
+            <span id="manager-role-title" class="text-[10px] text-amber-700 font-bold block">Operations Manager</span>
+          </div>
+          <button onclick="window.managerLogout()" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition border border-rose-200 ml-2" title="Sign Out of Manager Deck">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ================= MAIN MANAGER INTERFACE (LEFT SIDEBAR + RIGHT CONTENT) ================= -->
+  <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+    
+    <!-- LEFT SIDEBAR NAVIGATION MENU -->
+    <aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-24 z-30">
+      <div class="glass-panel p-4 rounded-3xl border border-sky-200 shadow-xl bg-white/95 backdrop-blur-xl flex flex-col gap-2">
+        
+        <!-- Sidebar Header -->
+        <div class="px-2 py-1 border-b border-sky-100 mb-1 flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-compass text-sky-600"></i> Control Modules
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-extrabold text-[9px]">5 Hubs</span>
+        </div>
+
+        <!-- Navigation Buttons Stack -->
+        <nav class="flex flex-col gap-1.5">
+          <button onclick="switchManagerTab('dashboard')" id="tab-btn-dashboard" class="manager-tab-btn active w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-chart-pie"></i></span>
+            <span class="flex-1 font-bold">Overview Dashboard</span>
+          </button>
+
+          <button onclick="switchManagerTab('places')" id="tab-btn-places" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-map-location-dot"></i></span>
+            <span class="flex-1 font-bold">Places & Availability</span>
+          </button>
+
+          <button onclick="switchManagerTab('pricing')" id="tab-btn-pricing" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-tag"></i></span>
+            <span class="flex-1 font-bold">Pricing & Promo Codes</span>
+          </button>
+
+          <button onclick="switchManagerTab('users')" id="tab-btn-users" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-id-card-clip"></i></span>
+            <span class="flex-1 font-bold">User & Partner Approvals</span>
+            <span id="manager-partner-approvals-badge" class="tab-badge-custom px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black shadow-sm" style="display:none;">1 Pending</span>
+          </button>
+
+          <button onclick="switchManagerTab('bookings')" id="tab-btn-bookings" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-qrcode"></i></span>
+            <span class="flex-1 font-bold">Bookings & QR Validator</span>
+          </button>
+
+          <button onclick="switchManagerTab('transactions')" id="tab-btn-transactions" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-money-bill-transfer"></i></span>
+            <span class="flex-1 font-bold">Transactions & Settlements</span>
+          </button>
+
+          <button onclick="switchManagerTab('rooms')" id="tab-btn-rooms" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-hotel"></i></span>
+            <span class="flex-1 font-bold">Rooms & Accommodations</span>
+          </button>
+
+          <button onclick="switchManagerTab('fleet')" id="tab-btn-fleet" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-van-shuttle"></i></span>
+            <span class="flex-1 font-bold">Travels & Fleet Logistics</span>
+          </button>
+
+          <button onclick="switchManagerTab('queries')" id="tab-btn-queries" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-comments"></i></span>
+            <span class="flex-1 font-bold">Tourist Queries</span>
+            <span id="queries-badge-count" class="tab-badge-custom w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm">2</span>
+          </button>
+
+          <button onclick="switchManagerTab('meetings')" id="tab-btn-meetings" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-calendar-check"></i></span>
+            <span class="flex-1 font-bold">Briefings & Meetings</span>
+            <span id="manager-meetings-badge-count" class="tab-badge-custom w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-black flex items-center justify-center shadow-sm" style="display:none;">3</span>
+          </button>
+
+          <button onclick="switchManagerTab('escalations')" id="tab-btn-escalations" class="manager-tab-btn w-full text-left px-3.5 py-3 rounded-2xl text-xs font-bold text-slate-700 hover:bg-rose-50 transition flex items-center gap-3 relative">
+            <span class="tab-icon-box w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <span class="flex-1 font-bold text-rose-950">Report & Escalations</span>
+            <span id="escalations-badge-count" class="tab-badge-custom px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-black shadow-sm">Escalate</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Footer Status Card: Calibrate Live Hub Status -->
+        <div class="mt-3 pt-3 border-t border-sky-100 px-3.5 py-2.5 bg-sky-50/80 rounded-2xl border border-sky-200/80 cursor-pointer hover:border-sky-300 transition" onclick="window.openUpdateRegionStatusModal()" title="Click to edit and calibrate Live Hub Operational Status">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="manager-region-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 manager-badge-live"></span>
+              <span id="manager-assigned-hub-name" class="text-[11px] font-black text-slate-900">Tirupati Divine Hub</span>
+            </div>
+            <i class="fa-solid fa-pen-to-square text-[10px] text-sky-600"></i>
+          </div>
+          <div class="mt-1 flex items-center justify-between">
+            <span id="manager-assigned-region-status" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950 text-[9px] font-black uppercase">
+              🟢 Active
+            </span>
+            <span class="text-[9px] text-sky-700 font-bold flex items-center gap-0.5">
+              <i class="fa-solid fa-sliders text-[8px]"></i> Live Sync
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+
+    <!-- RIGHT MAIN CONTENT PANELS CONTAINER -->
+    <main class="flex-1 min-w-0 w-full space-y-8">
+
+      <!-- 1. DASHBOARD OVERVIEW -->
+      <section id="manager-panel-dashboard" class="space-y-6">
+
+      <!-- Personalized Welcome Card -->
+      <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-gradient-to-r from-white via-sky-50/50 to-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="manager-welcome-avatar" class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-base font-black shadow-md">
+            VV
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-black text-slate-900 font-heading">
+                Welcome back, <span id="manager-welcome-name">Vikramaditya Verma</span>!
+              </h2>
+              <span id="manager-welcome-tier" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-black uppercase">
+                Top Performer 🏆
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium mt-0.5 flex flex-wrap items-center gap-2">
+              <span>📍 Assigned Hub: <strong id="manager-welcome-hub" class="text-sky-800 font-black">Tirupati Divine Circuit Hub</strong></span>
+              <span class="text-slate-300">•</span>
+              <span>ID: <code id="manager-welcome-id" class="font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">MGR-TPT-8821</code></span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button onclick="window.openUpdateRegionStatusModal()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders"></i> Calibrate Hub Status
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-lg relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase">Gross Verified Bookings</span>
+            <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-receipt"></i></span>
+          </div>
+          <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-gross-revenue">₹38,40,000</div>
+          <div class="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
+            <i class="fa-solid fa-arrow-trend-up"></i> +28.4% from last month
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-lg relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase">Active Tour Bookings</span>
+            <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-ticket"></i></span>
+          </div>
+          <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-active-bookings">142 Confirmed</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">
+            100% Verified E-Tickets Issued
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-lg relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase">Registered Tourists</span>
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-users"></i></span>
+          </div>
+          <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-registered-users">856 Travelers</div>
+          <div class="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
+            <i class="fa-solid fa-shield-check"></i> 94% Govt ID KYC Verified
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-lg relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase">Room & Fleet Availability</span>
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-bed"></i></span>
+          </div>
+          <div class="text-3xl font-black text-slate-900 mt-2 font-heading" id="stat-rooms-fleet">88% Occupancy</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">
+            24 Transport Vehicles Active
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Action Shortcuts & Live Feed -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Fast Action Triggers -->
+        <div class="lg:col-span-1 glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-lg space-y-4">
+          <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-amber-500"></i> Instant Executive Actions
+          </h3>
+          
+          <div class="space-y-2.5">
+            <button onclick="switchManagerTab('places'); openAddPlaceModal();" class="w-full p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left flex items-center justify-between transition group">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-plus-circle text-sky-600 text-lg"></i>
+                <div>
+                  <span class="text-xs font-black text-slate-900 block">Add New Tour Destination</span>
+                  <span class="text-[10px] text-slate-500">Publish single destination circuit</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-sky-600 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <button onclick="switchManagerTab('pricing'); openAddPromoModal();" class="w-full p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left flex items-center justify-between transition group">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-badge-percent text-emerald-600 text-lg"></i>
+                <div>
+                  <span class="text-xs font-black text-slate-900 block">Create Promo Coupon</span>
+                  <span class="text-[10px] text-slate-500">Activate seasonal travel discount</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <button onclick="switchManagerTab('bookings'); focusQrScanner();" class="w-full p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left flex items-center justify-between transition group">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-qrcode text-amber-600 text-lg"></i>
+                <div>
+                  <span class="text-xs font-black text-slate-900 block">Verify Ticket / QR Scan</span>
+                  <span class="text-[10px] text-slate-500">On-the-spot passenger check-in</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-amber-600 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <button onclick="switchManagerTab('escalations'); window.openReportIssueModal();" class="w-full p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-left flex items-center justify-between transition group">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg"></i>
+                <div>
+                  <span class="text-xs font-black text-slate-900 block">Report Issue to Admin</span>
+                  <span class="text-[10px] text-rose-600 font-bold">Escalate bottleneck to Higher Authority</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-rose-600 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Operational Feed -->
+        <div class="lg:col-span-2 glass-panel p-6 rounded-3xl border border-sky-200 bg-white/95 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-sky-600"></i> Real-Time Operations Activity
+            </h3>
+            <span class="text-[10px] text-slate-400 font-bold">Auto-Updating</span>
+          </div>
+
+          <div id="dashboard-recent-feed" class="space-y-3">
+            <!-- Rendered by manager.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 2. PLACES & TOUR AVAILABILITY MANAGEMENT -->
+    <section id="manager-panel-places" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Places & Tour Availability</h2>
+          <p class="text-xs text-slate-500 font-medium">Control live slots, booking statuses, and seasonal capacity for all South India circuits</p>
+        </div>
+        <button onclick="openAddPlaceModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white text-xs font-black shadow-lg flex items-center gap-2 self-start">
+          <i class="fa-solid fa-plus"></i> Add New Destination
+        </button>
+      </div>
+
+      <!-- Places Table Container -->
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-xs">
+            <input type="text" id="filter-places-search" oninput="renderPlacesTable()" placeholder="Search destinations..." class="w-full glass-input rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200" />
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-places-status" onchange="renderPlacesTable()" class="glass-input rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">All Statuses</option>
+              <option value="Active">🟢 Live / Active</option>
+              <option value="Almost Full">🟡 Almost Full</option>
+              <option value="Sold Out">🔴 Sold Out</option>
+              <option value="Maintenance">🟠 Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Circuit & Destination</th>
+                <th class="py-3.5 px-4">Category & Region</th>
+                <th class="py-3.5 px-4">Base Price</th>
+                <th class="py-3.5 px-4">Total Bookings</th>
+                <th class="py-3.5 px-4">Capacity / Slots</th>
+                <th class="py-3.5 px-4">Live Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="places-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3. PRICING & PROMO CODES CONTROL -->
+    <section id="manager-panel-pricing" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Pricing & Promo Codes Engine</h2>
+          <p class="text-xs text-slate-500 font-medium">Control dynamic rates, seasonal markups, and submit traveler discount vouchers for Admin verification</p>
+        </div>
+        <button onclick="openAddPromoModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white text-xs font-black shadow-lg flex items-center gap-2 self-start bg-sky-600 hover:bg-sky-500">
+          <i class="fa-solid fa-ticket"></i> Create New Promo Code
+        </button>
+      </div>
+
+      <!-- Verification Policy Banner -->
+      <div class="glass-panel p-4 rounded-2xl border border-sky-200 bg-white/95 shadow-sm flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
+          <i class="fa-solid fa-shield-halved text-sky-600"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-black text-slate-900">Admin Governance & Verification Policy</span>
+            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-bold">2-Way Sync</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">All newly submitted promo vouchers are queued for discount margin compliance review by the Root Administrator. Once verified, coupons activate automatically.</p>
+        </div>
+      </div>
+
+      <!-- Promo Codes Table -->
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex items-center justify-between">
+          <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-badge-percent text-sky-600"></i> Regional Promotional Coupons Registry
+          </h3>
+          <span class="text-xs text-slate-500">Real-time discount calculation enabled</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Coupon Code & Tag</th>
+                <th class="py-3.5 px-4">Discount Value</th>
+                <th class="py-3.5 px-4">Usage Limit / Redeemed</th>
+                <th class="py-3.5 px-4">Valid Until</th>
+                <th class="py-3.5 px-4">Verification & Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="promos-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. USER & GOVT ID VERIFICATION (KYC) & PARTNER REGISTRATION APPROVALS -->
+    <section id="manager-panel-users" class="space-y-8 hidden">
+      
+      <!-- ================= A. PARTNER APPLICATIONS & COMMERCIAL APPROVALS DECK ================= -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-sm">
+                Mandatory Authorization
+              </span>
+              <h2 class="text-2xl font-black text-slate-900 font-heading">Partner Registrations & KYC Approvals</h2>
+            </div>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">
+              Review and grant operational authorization for Hotel & Resort Partners and Travel Partners (Individual Chauffeurs & Fleet Agencies)
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="partner-apps-summary-pill" class="px-3 py-1.5 rounded-xl text-xs font-black bg-amber-100 text-amber-950 border border-amber-300 shadow-sm">
+              ⏳ 0 Pending Approvals
+            </span>
+          </div>
+        </div>
+
+        <!-- Partner Applications Table Card -->
+        <div class="glass-panel rounded-3xl border border-amber-300 overflow-hidden bg-white/98 shadow-xl">
+          <div class="p-4 border-b border-amber-100 bg-amber-50/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-xs">
+              <input type="text" id="filter-partner-apps-search" oninput="renderPartnerApplicationsTable()" placeholder="Search partner entity, code, or driver..." class="w-full glass-input rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-amber-200 focus:border-amber-500" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="filter-partner-apps-status" onchange="renderPartnerApplicationsTable()" class="glass-input rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-amber-200">
+                <option value="all">All Partner Applications</option>
+                <option value="pending" selected>⏳ Pending Manager Approval</option>
+                <option value="approved">✅ Approved & Active</option>
+                <option value="rejected">❌ Rejected Applications</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-amber-100/60 border-b border-amber-200 text-[11px] font-black uppercase text-amber-950 tracking-wider">
+                  <th class="py-3.5 px-4">Partner Entity & Code</th>
+                  <th class="py-3.5 px-4">Classification & Mode</th>
+                  <th class="py-3.5 px-4">Proprietor / Driver</th>
+                  <th class="py-3.5 px-4">Zone & Contacts</th>
+                  <th class="py-3.5 px-4">GSTIN & Bank Account</th>
+                  <th class="py-3.5 px-4">Submitted Date & Status</th>
+                  <th class="py-3.5 px-4 text-right">Manager Clearance</th>
+                </tr>
+              </thead>
+              <tbody id="partner-applications-table-body" class="divide-y divide-amber-100 text-xs">
+                <!-- Injected via manager.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= B. TOURIST USERS & GOVT ID VERIFICATION ================= -->
+      <div class="space-y-4 pt-4 border-t-2 border-sky-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-slate-900 font-heading">Tourist User & Govt KYC ID Verification</h2>
+            <p class="text-xs text-slate-500 font-medium">Verify traveler identities (Aadhaar, Passport, PAN Card) for sacred temple protocols</p>
+          </div>
+        </div>
+
+        <!-- Users Roster Table -->
+        <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+          <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-xs">
+              <input type="text" id="filter-users-search" oninput="renderUsersTable()" placeholder="Search travelers by name or email..." class="w-full glass-input rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+            </div>
+            <select id="filter-users-status" onchange="renderUsersTable()" class="glass-input rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">All Verification Statuses</option>
+              <option value="Verified">✅ Verified</option>
+              <option value="Pending Review">⏳ Pending Review</option>
+              <option value="Flagged">⚠️ Flagged</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Traveler Name & Role</th>
+                  <th class="py-3.5 px-4">Contact Info</th>
+                  <th class="py-3.5 px-4">Nationality</th>
+                  <th class="py-3.5 px-4">Govt ID Type & Number</th>
+                  <th class="py-3.5 px-4">KYC Status</th>
+                  <th class="py-3.5 px-4 text-right">Verification Action</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body" class="divide-y divide-sky-100 text-xs">
+                <!-- Injected via manager.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- 5. BOOKINGS & E-TICKET QR VALIDATOR -->
+    <section id="manager-panel-bookings" class="space-y-8 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Bookings & E-Ticket QR Check-In Validator</h2>
+          <p class="text-xs text-slate-500 font-medium">Verify official passenger vouchers, scan security hashes, inspect vendor pay-outs/pay-ins, and execute passenger check-ins</p>
+        </div>
+      </div>
+
+      <!-- Quick QR / Reference Search Scanner Box -->
+      <div class="glass-panel p-6 rounded-3xl border-2 border-sky-400 bg-white/98 shadow-xl">
+        <div class="max-w-2xl mx-auto text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 text-2xl shadow">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-slate-900">Instant E-Ticket & QR Code Verifier</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Enter 6-digit reference (e.g. <strong class="text-sky-600">839201</strong>) or scan Security Hash to verify validity</p>
+          </div>
+          
+          <div class="flex items-center gap-2 max-w-md mx-auto">
+            <div class="flex-1 flex items-stretch rounded-2xl border-2 border-sky-300 focus-within:border-sky-600 bg-white shadow-sm overflow-hidden transition">
+              <div class="bg-sky-100/90 border-r border-sky-200 px-3.5 py-3 flex items-center gap-1.5 select-none flex-shrink-0">
+                <i class="fa-solid fa-ticket text-sky-700 text-xs"></i>
+                <span class="font-mono font-black text-xs sm:text-sm text-sky-950 tracking-wider">GTRIP-</span>
+              </div>
+              <input type="text" id="qr-input-ref" placeholder="839201 or Hash..." maxlength="35" class="w-full px-3 py-3 text-sm font-black text-slate-900 uppercase tracking-wider outline-none bg-transparent placeholder:text-slate-400 placeholder:normal-case placeholder:font-normal" onkeydown="if(event.key==='Enter') verifyTicketByRef()" />
+            </div>
+            <button onclick="verifyTicketByRef()" class="glass-btn-primary px-6 py-3 rounded-2xl text-white font-black text-xs shadow-lg transition hover:scale-105 flex-shrink-0">
+              Verify Now
+            </button>
+          </div>
+          <div id="qr-scan-result-container" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Bookings Master Table -->
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-sky-600"></i> Confirmed Bookings Master Log
+          </h3>
+          <input type="text" id="filter-bookings-search" oninput="renderBookingsTable()" placeholder="Search bookings..." class="glass-input rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Booking Ref & Date</th>
+                <th class="py-3.5 px-4">Tour Circuit</th>
+                <th class="py-3.5 px-4">Lead Passenger & Roster</th>
+                <th class="py-3.5 px-4">Amount Paid</th>
+                <th class="py-3.5 px-4">Check-In Status</th>
+                <th class="py-3.5 px-4 text-right">Actions & Financials</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 6. TRANSACTIONS & FINANCIAL SETTLEMENTS -->
+    <section id="manager-panel-transactions" class="space-y-8 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Financial Transactions & Settlements Ledger</h2>
+          <p class="text-xs text-slate-500 font-medium">Real-time audit ledger of Inward Traveler Pay-Ins and Outward Vendor Disbursals</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.disburseAllPendingPayouts()" class="glass-btn-primary px-4 py-2 rounded-xl text-white font-black text-xs shadow-lg transition flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i> Disburse Pending Payouts
+          </button>
+          <button onclick="window.exportTransactionsCSV()" class="glass-btn px-3.5 py-2 rounded-xl text-slate-800 font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-excel text-emerald-600"></i> Export Ledger
+          </button>
+        </div>
+      </div>
+
+      <!-- Transaction Summary KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Total Inflow -->
+        <div class="glass-panel p-4 rounded-3xl border border-emerald-300 bg-white/95 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold text-emerald-800">Gross Inflow (Pay-Ins)</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-black"><i class="fa-solid fa-arrow-down"></i></span>
+          </div>
+          <div class="text-2xl font-black text-emerald-950 mt-1 font-heading" id="txn-stat-inflow">₹38,40,000</div>
+          <span class="text-[10px] text-emerald-700 font-bold block mt-0.5">100% Collected from Tourists</span>
+        </div>
+
+        <!-- Total Vendor Pay-Outs -->
+        <div class="glass-panel p-4 rounded-3xl border border-amber-300 bg-white/95 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold text-amber-900">Total Vendor Pay-Outs</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-black"><i class="fa-solid fa-arrow-up"></i></span>
+          </div>
+          <div class="text-2xl font-black text-amber-950 mt-1 font-heading" id="txn-stat-outflow">₹27,64,800</div>
+          <span class="text-[10px] text-amber-700 font-bold block mt-0.5">Hotel, Transport & Darshan</span>
+        </div>
+
+        <!-- Net Operating Margin -->
+        <div class="glass-panel p-4 rounded-3xl border border-sky-300 bg-white/95 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold text-sky-900">Net Platform Margin</span>
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm font-black"><i class="fa-solid fa-chart-pie"></i></span>
+          </div>
+          <div class="text-2xl font-black text-sky-950 mt-1 font-heading" id="txn-stat-margin">₹10,75,200</div>
+          <span class="text-[10px] text-sky-700 font-bold block mt-0.5">28.0% Retained Commission</span>
+        </div>
+
+        <!-- Pending Vendor Disbursals -->
+        <div class="glass-panel p-4 rounded-3xl border border-rose-300 bg-white/95 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold text-rose-900">Pending Settlements</span>
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-sm font-black"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          </div>
+          <div class="text-2xl font-black text-rose-950 mt-1 font-heading" id="txn-stat-pending">₹90,000</div>
+          <span class="text-[10px] text-rose-700 font-bold block mt-0.5">Due for Vendor Payout</span>
+        </div>
+      </div>
+
+      <!-- Transactions Master Table -->
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-money-bill-transfer text-sky-600"></i> Master Settlements & Payments Ledger
+            </h3>
+            <span id="txn-records-count" class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-black">12 Records</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative w-44 sm:w-52">
+              <input type="text" id="filter-txn-search" oninput="renderTransactionsTable()" placeholder="Search TXN, Ref, Name..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200" />
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+            </div>
+            
+            <select id="filter-txn-type" onchange="renderTransactionsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">All Flow Types</option>
+              <option value="PAY_IN">🟢 Inward Pay-Ins</option>
+              <option value="PAY_OUT">📤 Outward Pay-Outs</option>
+            </select>
+
+            <select id="filter-txn-category" onchange="renderTransactionsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">All Categories</option>
+              <option value="Tourist Booking">🎟️ Tourist Booking Payment</option>
+              <option value="Hotel Agency">🏨 Hotel Partner Settlement</option>
+              <option value="Travel Agency">🚐 Travel Fleet & Chauffeur</option>
+              <option value="Temple Devasthanam">🛕 Temple Darshan Board</option>
+            </select>
+
+            <select id="filter-txn-status" onchange="renderTransactionsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">All Statuses</option>
+              <option value="Completed">✅ Settled / Captured</option>
+              <option value="Pending">⏳ Pending Disbursal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Transaction ID & Date</th>
+                <th class="py-3.5 px-4">Flow Type</th>
+                <th class="py-3.5 px-4">Beneficiary / Counterparty</th>
+                <th class="py-3.5 px-4">Booking Ref & Tour</th>
+                <th class="py-3.5 px-4">Payment Route</th>
+                <th class="py-3.5 px-4">Amount (INR)</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. ROOMS & ACCOMMODATIONS MANAGEMENT (HOST & RESORT PARTNERS) -->
+    <section id="manager-panel-rooms" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Rooms & Accommodations Management</h2>
+          <p class="text-xs text-slate-500 font-medium">Manage hotel room inventory, eco-resort cottages, and temple devasthanam guest suites</p>
+        </div>
+      </div>
+
+      <!-- Live Room Partners Operational Status Deck -->
+      <div class="glass-panel p-5 rounded-3xl border border-amber-200 bg-white/95 shadow-md space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-black shadow-inner">
+              🏨
+            </span>
+            <div>
+              <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">Authorized Room Partners Live Operational Status</h3>
+              <p class="text-[11px] text-slate-500 font-medium">Real-time status broadcasted directly from Room & Hotel Partner Decks</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Synchronized
+            </span>
+            <button onclick="window.openVerifyPartnersModal('room')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white shadow-md transition flex items-center gap-1.5 transform hover:-translate-y-0.5 border border-amber-400">
+              <i class="fa-solid fa-user-check text-xs"></i>
+              <span>View & Verify New Partners</span>
+              <span id="rooms-pending-partner-badge" class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-white text-amber-950 ml-0.5 shadow-sm" style="display:none;">0</span>
+            </button>
+          </div>
+        </div>
+        <div id="rooms-partners-status-deck" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Injected via manager.js -->
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Hotel / Retreat Name</th>
+                <th class="py-3.5 px-4">Destination</th>
+                <th class="py-3.5 px-4">Room Type & Tier</th>
+                <th class="py-3.5 px-4">Available Units</th>
+                <th class="py-3.5 px-4">Nightly Rate</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Actions & Financials</th>
+              </tr>
+            </thead>
+            <tbody id="rooms-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. TRAVELS & FLEET LOGISTICS -->
+    <section id="manager-panel-fleet" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Travels & Transport Fleet Logistics</h2>
+          <p class="text-xs text-slate-500 font-medium">Manage private Innova Crysta, luxury coaches, river cruise boats, and dedicated Vedic drivers</p>
+        </div>
+      </div>
+
+      <!-- Live Travel Partners Operational Status Deck -->
+      <div class="glass-panel p-5 rounded-3xl border border-sky-200 bg-white/95 shadow-md space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm font-black shadow-inner">
+              🚕
+            </span>
+            <div>
+              <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">Authorized Travel & Fleet Partners Live Operational Status</h3>
+              <p class="text-[11px] text-slate-500 font-medium">Real-time status broadcasted directly from Travel & Chauffeur Fleet Decks</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold text-sky-800 bg-sky-100 px-2.5 py-1 rounded-full border border-sky-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Synchronized
+            </span>
+            <button onclick="window.openVerifyPartnersModal('travel')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md transition flex items-center gap-1.5 transform hover:-translate-y-0.5 border border-sky-400">
+              <i class="fa-solid fa-user-check text-xs"></i>
+              <span>View & Verify New Partners</span>
+              <span id="travel-pending-partner-badge" class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-white text-sky-950 ml-0.5 shadow-sm" style="display:none;">0</span>
+            </button>
+          </div>
+        </div>
+        <div id="fleet-partners-status-deck" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Injected via manager.js -->
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Vehicle Model & Reg No</th>
+                <th class="py-3.5 px-4">Type & Capacity</th>
+                <th class="py-3.5 px-4">Assigned Driver & Contact</th>
+                <th class="py-3.5 px-4">Assigned Route Circuit</th>
+                <th class="py-3.5 px-4">Live Status</th>
+                <th class="py-3.5 px-4 text-right">Actions & Financials</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 8. TOURIST QUERIES & SUPPORT TICKETS -->
+    <section id="manager-panel-queries" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 font-heading">Tourist Queries & Support Inbox</h2>
+          <p class="text-xs text-slate-500 font-medium">Resolve special darshan requests, customized dietary needs, wheelchair assistance, and itinerary inquiries</p>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3 bg-sky-50/40">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-headset text-sky-600"></i> Tourist Support Tickets Ledger
+            </h3>
+            <span id="queries-records-count" class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-black">3 Tickets</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Non-Editable QRY- Prefix Ticket ID Search -->
+            <div class="flex items-stretch rounded-xl border border-sky-300 focus-within:border-sky-600 bg-white shadow-2xs overflow-hidden transition h-9">
+              <div class="bg-sky-100/90 border-r border-sky-200 px-2.5 flex items-center gap-1 select-none flex-shrink-0">
+                <i class="fa-solid fa-ticket-simple text-sky-700 text-[10px]"></i>
+                <span class="font-mono font-black text-xs text-sky-950">QRY-</span>
+              </div>
+              <input type="text" id="query-id-search-input" oninput="renderQueriesTable()" placeholder="1092..." maxlength="20" class="w-24 sm:w-28 px-2.5 text-xs font-black text-slate-900 uppercase outline-none bg-transparent placeholder:text-slate-400 placeholder:normal-case placeholder:font-normal" />
+            </div>
+
+            <!-- Keyword Search -->
+            <div class="relative w-48 sm:w-60">
+              <input type="text" id="filter-queries-search" oninput="renderQueriesTable()" placeholder="Search tourist, email, keyword..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-sky-500 h-9" />
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+            </div>
+
+            <!-- Status Filter -->
+            <select id="filter-queries-status" onchange="renderQueriesTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200 h-9">
+              <option value="all">All Statuses</option>
+              <option value="Open">🔴 Open</option>
+              <option value="In Progress">🟡 In Progress</option>
+              <option value="Resolved">🟢 Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Query ID & Date</th>
+                <th class="py-3.5 px-4">Tourist Name & Contact</th>
+                <th class="py-3.5 px-4">Subject & Specific Request</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Reply & Action</th>
+              </tr>
+            </thead>
+            <tbody id="queries-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 9. OPERATIONS BRIEFINGS & MEETINGS ================= -->
+    <section id="manager-panel-meetings" class="space-y-6 hidden">
+      
+      <div class="glass-panel p-6 rounded-3xl border border-purple-200 bg-white/95 shadow-lg">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-100 pb-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-black uppercase border border-purple-300">
+                <i class="fa-solid fa-crown text-amber-600"></i> Higher Authority Boardroom
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black">
+                🟢 Live Sync Active
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 font-heading mt-1">
+              Operations Briefings & Scheduled Meetings
+            </h2>
+            <p class="text-xs text-slate-500 font-medium">
+              View upcoming strategic briefings, fleet reviews, and emergency directives scheduled by Zonal Administrators and the Host Sovereign Board.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <div class="flex-1 relative">
+            <input type="text" id="filter-manager-meeting-search" oninput="window.renderManagerMeetings()" placeholder="Search meetings by Title, Agenda, Organizer, or Zone..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-900 outline-none border border-sky-200 focus:border-purple-500 shadow-sm" />
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+          </div>
+          <select id="filter-manager-meeting-status" onchange="window.renderManagerMeetings()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none border border-sky-200 shadow-sm">
+            <option value="all">All Meeting Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress 🟢 (Live Now)</option>
+            <option value="Completed">Completed ✓</option>
+          </select>
+        </div>
+
+        <!-- Meeting Cards Grid -->
+        <div id="manager-meetings-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Dynamic cards injected via manager.js -->
+        </div>
+
+        <!-- Master Meetings Table -->
+        <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-sm">
+          <div class="p-4 border-b border-sky-100 bg-purple-50/50 flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase text-purple-950 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-purple-600"></i> Scheduled Executive Meetings Roster
+            </h3>
+            <span class="text-[10px] font-bold text-slate-500">1-Click Direct Join Access</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                  <th class="py-3.5 px-4">Directive & Meeting ID</th>
+                  <th class="py-3.5 px-4">Organizer & Authority</th>
+                  <th class="py-3.5 px-4">Date, Time & Duration</th>
+                  <th class="py-3.5 px-4">Platform & Mode</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Join Boardroom</th>
+                </tr>
+              </thead>
+              <tbody id="manager-meetings-table-body" class="divide-y divide-sky-100 text-xs">
+                <!-- Injected via manager.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 10. REPORT ISSUES TO ADMIN (HIGHER AUTHORITY ESCALATIONS) -->
+    <section id="manager-panel-escalations" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-black uppercase border border-rose-300">
+              🚨 Higher Authority Channel
+            </span>
+            <h2 class="text-2xl font-black text-slate-900 font-heading">Report Issues to System Administrator</h2>
+          </div>
+          <p class="text-xs text-slate-500 font-medium mt-1">Escalate operational bottlenecks, payment webhook timeouts, inventory discrepancies, and fleet emergencies directly to the root Admin Command Center</p>
+        </div>
+        <button onclick="window.openReportIssueModal()" class="glass-btn-primary px-4 py-2.5 rounded-xl text-white text-xs font-black shadow-lg flex items-center gap-2 self-start bg-rose-600 hover:bg-rose-500">
+          <i class="fa-solid fa-triangle-exclamation"></i> Report New Incident to Admin
+        </button>
+      </div>
+
+      <!-- Quick Escalation Guide Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+          <span class="text-[10px] font-black text-rose-800 uppercase block">P1 - Critical Severity</span>
+          <span class="text-xs font-bold text-slate-900 block mt-0.5">Live Booking & Payment Blockers</span>
+          <span class="text-[10px] text-slate-500 block mt-1">Directly alerts Admin with priority audio-visual dispatch for instant 1-Click reconciliation.</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+          <span class="text-[10px] font-black text-amber-800 uppercase block">P2 - Medium Severity</span>
+          <span class="text-xs font-bold text-slate-900 block mt-0.5">Hotel PMS & Room Inventory Sync</span>
+          <span class="text-[10px] text-slate-500 block mt-1">Initiates channel manager re-sync between Haritha resorts and web availability.</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+          <span class="text-[10px] font-black text-sky-800 uppercase block">P3 - Operational Query</span>
+          <span class="text-xs font-bold text-slate-900 block mt-0.5">Chauffeur Bata & Toll Disbursals</span>
+          <span class="text-[10px] text-slate-500 block mt-1">Submits IMPS fleet fuel allowance adjustments for administrator finance sign-off.</span>
+        </div>
+      </div>
+
+      <!-- Escalated Tickets Table -->
+      <div class="glass-panel rounded-3xl border border-sky-200 overflow-hidden bg-white/95 shadow-lg">
+        <div class="p-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3 bg-white">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-tower-broadcast text-rose-600"></i> Escalated Tickets to Higher Authority
+            </h3>
+            <span id="manager-escalation-count-badge" class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-black">2 Open</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative w-44 sm:w-56">
+              <input type="text" id="filter-manager-issue-search" oninput="renderEscalationsTable()" placeholder="Search ticket, issue, hub..." class="w-full glass-input rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200 focus:border-rose-400" />
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+            </div>
+
+            <select id="filter-manager-issue-severity" onchange="renderEscalationsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">Severity: All</option>
+              <option value="P1">P1 - High</option>
+              <option value="P2">P2 - Medium</option>
+              <option value="P3">P3 - Low</option>
+            </select>
+
+            <select id="filter-manager-issue-status" onchange="renderEscalationsTable()" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-bold outline-none border border-sky-200">
+              <option value="all">Status: All Reports</option>
+              <option value="escalated">🚨 Escalated to Admin Only</option>
+              <option value="local">📍 Local / Unescalated Only</option>
+              <option value="Open">🔴 Open (Pending Admin Action)</option>
+              <option value="In Progress">🟡 In Progress</option>
+              <option value="Resolved">🟢 Resolved by Admin ✓</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50/70 border-b border-sky-100 text-[11px] font-black uppercase text-slate-600 tracking-wider">
+                <th class="py-3.5 px-4">Ticket ID & Time</th>
+                <th class="py-3.5 px-4">Category & Affected Circuit</th>
+                <th class="py-3.5 px-4">Incident Headline & Diagnostics</th>
+                <th class="py-3.5 px-4">Severity</th>
+                <th class="py-3.5 px-4">Escalation Status</th>
+                <th class="py-3.5 px-4 text-right">Actions & Admin Resolution</th>
+              </tr>
+            </thead>
+            <tbody id="manager-escalations-table-body" class="divide-y divide-sky-100 text-xs">
+              <!-- Injected via manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </main>
+  </div>
+
+
+  <!-- ================= MANAGER MODAL DIALOGS ================= -->
+  <div id="manager-generic-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="modal-content-wrapper relative w-full max-w-2xl my-auto">
+      <div id="manager-modal-content"></div>
+    </div>
+  </div>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- QRCode.js Library for Valid Ticket QR Code Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>

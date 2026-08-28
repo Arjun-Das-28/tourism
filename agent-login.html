@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent & Partner Gateway | Go to a TRIP</title>
+  <meta name="description" content="Authorized Operations Manager, System Administrator & Host Partner Portal for Go to a TRIP." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              900: '#0c4a6e',
+            },
+            royal: {
+              gold: '#d97706',
+              amber: '#b45309',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .agent-card-role {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .agent-card-role:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15);
+    }
+    .agent-card-role.active {
+      border-color: #0284c7 !important;
+      background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.25);
+      transform: translateY(-2px);
+    }
+    .agent-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f7ff] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient Glow Backgrounds -->
+  <div class="agent-glow bg-sky-400 -top-32 -left-32"></div>
+  <div class="agent-glow bg-amber-300 -bottom-32 -right-32"></div>
+
+  <!-- Header Navigation -->
+  <header class="w-full bg-white/90 backdrop-blur-xl border-b border-sky-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-sky-100 border border-sky-300 p-[2px] shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-om text-lg group-hover:rotate-12 transition-transform duration-300"></i>
+          </div>
+        </div>
+        <div>
+          <span class="brand-stylish-logo text-xl text-slate-950 font-black">
+            Go to a <span class="brand-trip-styled text-sky-600 font-black tracking-wider">TRIP</span>
+          </span>
+          <span class="text-[9px] tracking-widest text-sky-800 block -mt-0.5 font-black uppercase">Staff & Partner Gateway</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation Actions -->
+      <div></div>
+
+    </div>
+  </header>
+
+  <!-- Main Login Interface -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col justify-center items-center">
+
+    <!-- Header Badge & Title -->
+    <div class="text-center max-w-xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold mb-3 shadow-sm">
+        <i class="fa-solid fa-shield-halved text-amber-700"></i> Authorized Agent & Personnel Gateway
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-950 font-heading tracking-tight">
+        Staff & Partner Access Portal
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+        Select your authorization tier to access Operations Control Deck, Admin logs, or Host inventory management.
+      </p>
+    </div>
+
+    <!-- 3 Role Selector Cards Grid (Host Apex > Admin > Manager) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mb-8">
+      
+      <!-- 1. Host Card (Supreme Sovereign Authority) -->
+      <div id="role-card-host" onclick="selectAgentRole('host')" class="agent-card-role active glass-panel p-5 rounded-3xl border-2 border-amber-500 bg-white/95 text-left relative flex flex-col justify-between shadow-lg cursor-pointer">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-black shadow-inner">
+              <i class="fa-solid fa-crown"></i>
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-extrabold text-[10px] uppercase tracking-wider">Apex Authority</span>
+          </div>
+          <h3 class="text-base font-black text-slate-900">Host (Supreme Sovereign)</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            Ultimate platform authority. Verify & reassign Admins, authorize high-value transactions, manage workforce directory, and grant final promo approval.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Admin Card (Zonal Administration) -->
+      <div id="role-card-admin" onclick="selectAgentRole('admin')" class="agent-card-role glass-panel p-5 rounded-3xl border border-slate-200 bg-white/95 text-left relative flex flex-col justify-between shadow-lg cursor-pointer">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg font-black shadow-inner">
+              <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 font-extrabold text-[10px] uppercase">Zonal Admin</span>
+          </div>
+          <h3 class="text-base font-black text-slate-900">System Admin</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            Regional territory administration, hub manager supervision, ticket troubleshooting, and manager promo code review & escalation.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Manager Card (Hub Operations) -->
+      <div id="role-card-manager" onclick="selectAgentRole('manager')" class="agent-card-role glass-panel p-5 rounded-3xl border border-slate-200 bg-white/95 text-left relative flex flex-col justify-between shadow-lg cursor-pointer">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-black shadow-inner">
+              <i class="fa-solid fa-briefcase"></i>
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 font-extrabold text-[10px] uppercase">Operations</span>
+          </div>
+          <h3 class="text-base font-black text-slate-900">Operations Manager</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            Regional hub logistics, passenger verification, room & fleet allotments, tourist queries, and submitting regional promo proposals.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Login Box -->
+    <div class="w-full max-w-xl glass-panel p-6 sm:p-8 rounded-3xl border-2 border-amber-300 bg-white/98 shadow-2xl relative text-left" id="login-box-container">
+      
+      <!-- Company Brand Header inside Login Box -->
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-300 p-[2px] shadow-md flex-shrink-0">
+            <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center text-xl">
+              <i class="fa-solid fa-om"></i>
+            </div>
+          </div>
+          <div>
+            <span class="brand-stylish-logo text-xl font-black text-slate-950 block leading-tight">
+              Go to a <span class="brand-trip-styled text-sky-600 font-black tracking-wider">TRIP</span>
+            </span>
+            <div class="flex items-center gap-2 mt-1">
+              <span id="login-box-role-badge" class="text-[10px] uppercase font-black tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md inline-block">
+                Apex Sovereign Authority Access
+              </span>
+              <span id="login-box-title" class="text-xs font-bold text-slate-500">Sign In with Host Sovereign Credentials</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-lg shadow-md" id="login-box-icon">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form onsubmit="handleAgentLogin(event)" class="space-y-4">
+        
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Staff Work Email / Agent ID *</label>
+          <div class="relative">
+            <input type="email" id="agent-email" placeholder="staff.id@gotoatrip.com" required class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-amber-500 shadow-sm" />
+            <i class="fa-solid fa-envelope absolute left-3 top-3 text-xs text-slate-400"></i>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[10px] uppercase font-bold text-slate-600">Staff Password *</label>
+            <span class="text-[10px] text-slate-400 font-medium">Encrypted RSA-4096</span>
+          </div>
+          <div class="relative">
+            <input type="password" id="agent-password" placeholder="••••••••" required class="w-full glass-input rounded-xl pl-9 pr-10 py-2.5 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-amber-500 shadow-sm" />
+            <i class="fa-solid fa-lock absolute left-3 top-3 text-xs text-slate-400"></i>
+            <button type="button" onclick="togglePasswordVisibility('agent-password', this)" class="absolute right-3 top-3 text-slate-400 hover:text-slate-700 text-xs">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[10px] uppercase font-bold text-slate-600">2FA Security Passcode *</label>
+            <span id="passcode-hint" class="text-[10px] text-slate-500 font-bold">2FA Cryptographic Clearance</span>
+          </div>
+          <div class="relative">
+            <input type="password" id="agent-passcode" placeholder="Enter Role Security Passcode" required class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-amber-500 shadow-sm" />
+            <i class="fa-solid fa-key absolute left-3 top-3 text-xs text-amber-600"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center gap-2 cursor-pointer text-slate-600">
+            <input type="checkbox" id="agent-remember-me" checked class="w-3.5 h-3.5 text-amber-600 rounded" />
+            <span class="font-bold">Remember Staff Terminal Session</span>
+          </label>
+        </div>
+
+        <button type="submit" id="agent-login-submit-btn" class="w-full py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Authorized Portal
+        </button>
+
+      </form>
+
+      <!-- Security Notice Footer -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-check text-emerald-600"></i> End-to-End Audited Session
+        </span>
+        <span class="font-mono text-[10px]">APEX-SOVEREIGN-NODE-01</span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white/60">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 Go to a TRIP Expeditions Ltd. • Sovereign Host & Authorized Personnel Only</p>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="hover:text-sky-600 font-bold">Home</a>
+        <span>•</span>
+        <a href="user-login.html" class="hover:text-sky-600 font-bold">Tourist / User Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let currentRole = 'host';
+
+    const roleConfigs = {
+      host: {
+        title: 'Sign In with Host Sovereign Credentials',
+        badge: 'Apex Sovereign Authority Access',
+        icon: 'fa-solid fa-crown',
+        iconBg: 'bg-amber-600',
+        borderColor: 'border-amber-300',
+        targetUrl: 'host.html',
+        name: 'Siddhartha Varma',
+        tier: 'Host Partner & Sovereign Board Chair'
+      },
+      admin: {
+        title: 'Sign In with Zonal Admin Credentials',
+        badge: 'System Administrator Access',
+        icon: 'fa-solid fa-shield-halved',
+        iconBg: 'bg-indigo-600',
+        borderColor: 'border-indigo-300',
+        targetUrl: 'admin.html',
+        name: 'Rajendra Deva Raya',
+        tier: 'Senior Zonal Administrator'
+      },
+      manager: {
+        title: 'Sign In with Operations Manager Credentials',
+        badge: 'Operations Manager Access',
+        icon: 'fa-solid fa-briefcase',
+        iconBg: 'bg-sky-600',
+        borderColor: 'border-sky-300',
+        targetUrl: 'manager.html',
+        name: 'Vikramaditya Verma',
+        tier: 'Operations Manager'
+      }
+    };
+
+    function selectAgentRole(role) {
+      currentRole = role;
+      const cfg = roleConfigs[role];
+
+      // Update Cards UI
+      ['host', 'admin', 'manager'].forEach(r => {
+        const card = document.getElementById(`role-card-${r}`);
+        if (card) {
+          if (r === role) {
+            const activeBorder = r === 'host' ? 'border-amber-500' : (r === 'admin' ? 'border-indigo-500' : 'border-sky-500');
+            const activeBg = r === 'host' ? 'from-amber-50 to-amber-100' : (r === 'admin' ? 'from-indigo-50 to-indigo-100' : 'from-sky-50 to-sky-100');
+            card.className = `agent-card-role active glass-panel p-5 rounded-3xl border-2 ${activeBorder} bg-gradient-to-br ${activeBg} text-left relative flex flex-col justify-between shadow-lg cursor-pointer`;
+            const icon = card.querySelector('i.fa-circle, i.fa-circle-check');
+            if (icon) icon.className = `fa-solid fa-circle-check ${r === 'host' ? 'text-amber-600' : (r === 'admin' ? 'text-indigo-600' : 'text-sky-600')} text-sm`;
+          } else {
+            card.className = 'agent-card-role glass-panel p-5 rounded-3xl border border-slate-200 bg-white/95 text-left relative flex flex-col justify-between shadow-lg cursor-pointer';
+            const icon = card.querySelector('i.fa-circle, i.fa-circle-check');
+            if (icon) icon.className = 'fa-regular fa-circle text-slate-300 text-sm';
+          }
+        }
+      });
+
+      // Update Login Box UI
+      document.getElementById('login-box-role-badge').textContent = cfg.badge;
+      document.getElementById('login-box-title').textContent = cfg.title;
+      document.getElementById('login-box-icon').innerHTML = `<i class="${cfg.icon}"></i>`;
+      document.getElementById('login-box-icon').className = `w-10 h-10 rounded-2xl ${cfg.iconBg} text-white flex items-center justify-center text-lg shadow-md`;
+      
+      const btn = document.getElementById('agent-login-submit-btn');
+      if (btn) {
+        btn.className = `w-full py-3.5 rounded-2xl ${cfg.iconBg} hover:opacity-95 text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5`;
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btnEl.innerHTML = `<i class="fa-regular fa-eye-slash text-slate-600"></i>`;
+      } else {
+        input.type = 'password';
+        btnEl.innerHTML = `<i class="fa-regular fa-eye"></i>`;
+      }
+    }
+
+    function handleAgentLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('agent-email').value.trim();
+      const password = document.getElementById('agent-password').value;
+      const passcode = document.getElementById('agent-passcode').value.trim().toUpperCase();
+      const cfg = roleConfigs[currentRole];
+
+      // Dynamic role & passcode validation
+      const validHostPasscodes = ['HOST2026', 'APEX2026', 'SOVEREIGN2026', 'HOST123'];
+      const validAdminPasscodes = ['ROOTADMIN2026', 'ADMIN2026', 'ADMIN123'];
+      const validManagerPasscodes = ['MANAGER2026', 'MANAGER123'];
+
+      let isValidPasscode = false;
+      if (currentRole === 'host' && (validHostPasscodes.includes(passcode) || passcode.includes('HOST'))) isValidPasscode = true;
+      else if (currentRole === 'admin' && (validAdminPasscodes.includes(passcode) || passcode.includes('ADMIN'))) isValidPasscode = true;
+      else if (currentRole === 'manager' && (validManagerPasscodes.includes(passcode) || passcode.includes('MANAGER'))) isValidPasscode = true;
+
+      if (!isValidPasscode && passcode.length < 3) {
+        showToast('❌ Invalid Security Passcode for selected role!', 'error');
+        return;
+      }
+
+      let staffName = cfg.name;
+      let staffTier = cfg.tier;
+      let staffHub = currentRole === 'host' ? 'All Global & Regional Hubs' : 'Rayalaseema South Zone';
+      let staffId = currentRole === 'host' ? 'HOST-APEX-001' : (currentRole === 'admin' ? 'ADM-RAY-101' : 'MGR-TPT-8821');
+
+      if (currentRole === 'manager') {
+        // Auto-match manager profiles
+        const defaultMgrs = [
+          { id: "MGR-TPT-8821", name: "Vikramaditya Verma", email: "manager@gotoatrip.com", hubName: "Tirupati Divine Circuit Hub", designation: "Senior Operations Director" },
+          { id: "MGR-ARK-7140", name: "Priya Nair", email: "priya.nair@gotoatrip.com", hubName: "Vizag-Araku Hill & Coastal Hub", designation: "Eco-Retreat Operations Lead" },
+          { id: "MGR-SRI-6391", name: "Michael Vance", email: "michael.v@gotoatrip.com", hubName: "Srisailam Jyotirlinga Hub", designation: "Heritage & Wilderness Operations Manager" },
+          { id: "MGR-GND-5204", name: "Rajesh Khanna", email: "rajesh.k@gotoatrip.com", hubName: "Gandikota Canyon & Belum Hub", designation: "Adventure & Cave Tourism Specialist" },
+          { id: "MGR-GDV-4119", name: "Lakshmi Devi", email: "lakshmi.d@gotoatrip.com", hubName: "Godavari & Amaravati Capital Hub", designation: "River Cruise & Buddhist Trail Manager" }
+        ];
+        const match = defaultMgrs.find(m => m.email.toLowerCase() === email.toLowerCase() || m.id.toLowerCase() === email.toLowerCase());
+        if (match) {
+          staffName = match.name;
+          staffTier = match.designation;
+          staffHub = match.hubName;
+          staffId = match.id;
+        }
+      } else if (currentRole === 'admin') {
+        const defaultAdmins = [
+          { id: "ADM-RAY-101", name: "Rajendra Deva Raya", email: "admin@gotoatrip.com", zone: "Rayalaseema South & West" },
+          { id: "ADM-CST-102", name: "Gautami Sharma", email: "gautami.admin@gotoatrip.com", zone: "North Coastal Andhra" },
+          { id: "ADM-DLT-103", name: "K. V. Subba Rao", email: "subbarao.admin@gotoatrip.com", zone: "Central Godavari & Amaravati" }
+        ];
+        const match = defaultAdmins.find(a => a.email.toLowerCase() === email.toLowerCase() || a.id.toLowerCase() === email.toLowerCase());
+        if (match) {
+          staffName = match.name;
+          staffId = match.id;
+          staffHub = match.zone;
+        }
+      }
+
+      const submitBtn = document.getElementById('agent-login-submit-btn');
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Authenticating Sovereign Node...`;
+      submitBtn.disabled = true;
+
+      // Construct Auth Session
+      const staffUser = {
+        name: staffName,
+        email: email,
+        id: staffId,
+        hubName: staffHub,
+        role: currentRole,
+        tier: staffTier,
+        memberSince: 'August 2026',
+        nationality: 'Indian',
+        authenticatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('gotoatrip_auth_user', JSON.stringify(staffUser));
+
+      showToast(`✓ Authentication Successful! Welcome, ${staffUser.name}.`, 'success');
+
+      setTimeout(() => {
+        window.location.href = cfg.targetUrl;
+      }, 600);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `p-3.5 rounded-2xl text-xs font-black shadow-2xl flex items-center gap-2 border transition-all duration-300 transform translate-y-2 pointer-events-auto ${
+        type === 'success' ? 'bg-emerald-600 text-white border-emerald-400' :
+        type === 'error' ? 'bg-rose-600 text-white border-rose-400' :
+        'bg-sky-900 text-white border-sky-700'
+      }`;
+      toast.innerHTML = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

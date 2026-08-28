@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go to a TRIP — Incredible India Luxury Tourism & Light Blue Expeditions</title>
+  <meta name="description" content="Go to a TRIP - Experience Incredible India with full-screen destination visuals, 4K cinematic reels, luxury Rajasthan palaces, Kerala houseboats, Kashmir peaks, and tiger safaris." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            sky: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Leaflet.js Interactive Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Custom Light Blue Glassy Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white relative">
+
+  <!-- Ambient Light Blue Luminous Glow Blobs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- ================= TOP NAVIGATION BAR (LIGHT BLUE WITH WHITE TEXT) ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between text-white">
+      
+      <!-- Brand Logo: Go to a TRIP in Stylish Font with White Text -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/40 p-[2px] shadow-lg shadow-sky-950/20 group-hover:scale-105 transition-transform duration-300 backdrop-blur-md">
+          <div class="w-full h-full bg-white rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-om text-lg text-sky-600 group-hover:rotate-12 transition-transform duration-300"></i>
+          </div>
+        </div>
+        <div>
+          <span class="brand-stylish-logo text-xl sm:text-2xl text-white font-black drop-shadow">
+            Go to a <span class="text-cyan-200 font-black tracking-widest">TRIP</span>
+          </span>
+          <span class="text-[9px] tracking-[0.22em] text-sky-100 block -mt-0.5 font-extrabold uppercase drop-shadow-sm">Incredible India</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links in Pure White Font -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-extrabold text-white">
+        <a href="#tours-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">Destinations</a>
+        <a href="#map-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">India Map</a>
+        <a href="#planner-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">AI Trip Planner</a>
+        <a href="#why-us-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">Why India</a>
+        <a href="#testimonials-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">Reviews</a>
+        <a href="#blog-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">Stories</a>
+        <a href="#faq-section" class="hover:text-cyan-200 transition-colors drop-shadow-sm">FAQ</a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- User Account / Login Button -->
+        <div id="nav-user-container" class="relative">
+          <button onclick="window.openAuthModal('login')" class="flex items-center gap-2 bg-white/20 hover:bg-white/30 border border-white/40 px-3.5 py-2 rounded-xl text-white text-xs font-bold transition backdrop-blur-md shadow-sm">
+            <i class="fa-solid fa-circle-user text-sm"></i>
+            <span class="hidden sm:inline">Sign In</span>
+          </button>
+        </div>
+
+        <!-- Wishlist Drawer Trigger -->
+        <button onclick="openWishlistDrawer()" class="bg-white/20 hover:bg-white/30 border border-white/40 relative p-2.5 rounded-xl text-white transition backdrop-blur-md shadow-sm" title="Saved Wishlist">
+          <i class="fa-solid fa-heart text-rose-300"></i>
+          <span class="wishlist-count-badge absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-[10px] font-black text-white flex items-center justify-center hidden shadow-md">
+            0
+          </span>
+        </button>
+
+        <!-- Dark / Bright Mode Toggle -->
+        <button onclick="toggleTheme()" class="theme-toggle-btn bg-white/20 hover:bg-white/30 border border-white/40 p-2.5 rounded-xl text-white transition backdrop-blur-md shadow-sm" title="Toggle Bright/Dark Theme">
+          <i class="fa-solid fa-moon text-white"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button onclick="document.getElementById('mobile-menu-drawer').classList.toggle('hidden')" class="lg:hidden bg-white/20 hover:bg-white/30 border border-white/40 p-2.5 rounded-xl text-white">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer Dropdown in Light Blue -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-white/30 bg-sky-600/98 backdrop-blur-2xl px-6 py-4 space-y-3 text-white">
+      <div id="mobile-nav-user-container" class="pb-2 mb-2 border-b border-white/20">
+        <button onclick="window.openAuthModal('login'); document.getElementById('mobile-menu-drawer').classList.add('hidden');" class="w-full flex items-center justify-center gap-2 py-2.5 bg-white text-sky-900 rounded-xl font-black text-xs shadow">
+          <i class="fa-solid fa-circle-user text-sky-600"></i> Sign In / Register
+        </button>
+      </div>
+      <a href="#tours-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">Destinations</a>
+      <a href="#map-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">India Explorer Map</a>
+      <a href="#planner-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">AI Trip Planner</a>
+      <a href="#why-us-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">Why Incredible India</a>
+      <a href="#testimonials-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">Traveler Reviews</a>
+      <a href="#faq-section" onclick="document.getElementById('mobile-menu-drawer').classList.add('hidden')" class="block text-sm font-bold text-white py-1.5 hover:text-cyan-200">FAQ</a>
+    </div>
+  </header>
+
+
+  <!-- ================= FULL-SCREEN CINEMATIC HERO SECTION ================= -->
+  <section class="relative min-h-[96vh] pt-28 pb-20 flex items-center justify-center overflow-hidden">
+    
+    <!-- Full-screen Dynamic Visual / Video Viewport -->
+    <div class="hero-cinema-viewport" id="hero-cinema-container">
+      <!-- Injected and managed by js/app.js -->
+    </div>
+
+    <!-- Light Blue Luminous Overlay and Bottom Gradient -->
+    <div class="hero-bright-overlay"></div>
+    <div class="hero-bottom-fade"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Main Headline in Bright Light Blue Gradient -->
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white font-heading tracking-tight leading-[1.1] mb-6 drop-shadow-lg">
+        Ready to <span class="brand-logo-font brand-trip-gradient">Go to a TRIP</span> across <br />
+        <span class="gradient-text-ice font-serif italic text-3xl sm:text-5xl lg:text-6xl">Incredible India?</span>
+      </h1>
+
+      <!-- Fullscreen Visual Switcher Pills in Light Blue -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button onclick="setHeroCinemaSlide(0)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-sky-500 text-white border border-sky-400 shadow-lg transition">
+          🕉️ Tirupati Balaji
+        </button>
+        <button onclick="setHeroCinemaSlide(1)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          🏞️ Gandikota Canyon
+        </button>
+        <button onclick="setHeroCinemaSlide(2)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          ☕ Araku Valley & Caves
+        </button>
+        <button onclick="setHeroCinemaSlide(3)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          🔱 Srisailam Jyotirlinga
+        </button>
+        <button onclick="setHeroCinemaSlide(4)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          🚢 Papikondalu River
+        </button>
+        <button onclick="setHeroCinemaSlide(5)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          🌊 Vizag Coastal
+        </button>
+        <button onclick="setHeroCinemaSlide(6)" class="hero-dest-pill px-3.5 py-1.5 rounded-full text-xs font-bold glass-btn text-slate-800 transition">
+          ❄️ Lambasingi Hills
+        </button>
+      </div>
+
+      <!-- Bright Crystal Glass Search Engine in Light Blue -->
+      <div class="glass-panel p-4 sm:p-6 rounded-3xl max-w-5xl mx-auto shadow-2xl border border-sky-200 bg-white/95">
+        <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+          
+          <!-- Destination -->
+          <div class="p-3.5 glass-input rounded-2xl">
+            <label class="block text-[10px] uppercase font-black text-sky-700 tracking-wider">Destination / Attraction</label>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-solid fa-location-dot text-sky-500 text-sm"></i>
+              <input type="text" id="hero-dest-input" placeholder="Where to? (e.g. Tirupati, Araku, Gandikota, Srisailam)" class="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 outline-none font-bold" />
+            </div>
+          </div>
+
+          <!-- Travel Date -->
+          <div class="p-3.5 glass-input rounded-2xl">
+            <label class="block text-[10px] uppercase font-black text-sky-700 tracking-wider">Departure Date</label>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-regular fa-calendar text-sky-500 text-sm"></i>
+              <input type="date" value="2026-10-01" class="w-full bg-transparent text-xs text-slate-900 outline-none font-bold" />
+            </div>
+          </div>
+
+          <!-- Experience Style -->
+          <div class="p-3.5 glass-input rounded-2xl">
+            <label class="block text-[10px] uppercase font-black text-sky-700 tracking-wider">Experience Style</label>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-solid fa-crown text-sky-500 text-sm"></i>
+              <select id="hero-category-input" class="w-full bg-transparent text-xs text-slate-900 outline-none font-bold cursor-pointer">
+                <option value="all">All Experiences</option>
+                <option value="Spiritual & Religious">Spiritual & Temple Pilgrimage</option>
+                <option value="Natural & Scenic">Natural & Scenic Hill Stations</option>
+                <option value="Natural & Heritage">Canyons & Geological Caves</option>
+                <option value="River Cruise & Eco-Tourism">River Cruises & Eco-Tourism</option>
+                <option value="Coastal & Heritage">Coastal Beaches & Buddhist Trails</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Explore Button -->
+          <div class="flex items-center">
+            <button type="submit" class="w-full h-full min-h-[50px] rounded-2xl glass-btn-primary text-white font-black text-sm shadow-xl flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Explore Tours
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quick Category Chips in Light Blue -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-8">
+        <button onclick="filterByCategory('all', this)" class="category-pill px-4 py-2 rounded-full text-xs font-black glass-btn-primary text-white shadow-md">
+          ✨ All Journeys
+        </button>
+        <button onclick="filterByCategory('Spiritual & Religious', this)" class="category-pill px-4 py-2 rounded-full text-xs font-bold glass-btn text-slate-700">
+          🕉️ Spiritual & Temples
+        </button>
+        <button onclick="filterByCategory('Natural & Scenic', this)" class="category-pill px-4 py-2 rounded-full text-xs font-bold glass-btn text-slate-700">
+          ☕ Araku & Hill Stations
+        </button>
+        <button onclick="filterByCategory('Natural & Heritage', this)" class="category-pill px-4 py-2 rounded-full text-xs font-bold glass-btn text-slate-700">
+          🏞️ Gandikota Canyon & Caves
+        </button>
+        <button onclick="filterByCategory('River Cruise & Eco-Tourism', this)" class="category-pill px-4 py-2 rounded-full text-xs font-bold glass-btn text-slate-700">
+          🚢 Papikondalu River Cruise
+        </button>
+        <button onclick="filterByCategory('Coastal & Heritage', this)" class="category-pill px-4 py-2 rounded-full text-xs font-bold glass-btn text-slate-700">
+          🌊 Vizag Coastal & Buddhist
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= FEATURED TOUR PACKAGES ================= -->
+  <section id="tours-section" class="py-20 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-sky-600 font-black text-xs uppercase tracking-wider mb-2">
+          <i class="fa-solid fa-sparkles"></i> Curated South Indian Expeditions
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading">
+          Explore Spiritual & Scenic Destinations
+        </h2>
+      </div>
+      <p id="tours-count-label" class="text-sm font-bold text-sky-700">
+        Showing curated journeys
+      </p>
+    </div>
+
+    <!-- Multi-criteria Filter Bar in Light Blue Ice Glass -->
+    <div class="glass-panel p-5 sm:p-6 rounded-3xl mb-10 border border-sky-200 bg-white/95 space-y-4 shadow-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div>
+          <label class="block text-[11px] font-black text-sky-800 uppercase tracking-wider mb-1.5">Live Search (City, Temple, Tag)</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-sky-400 text-xs"></i>
+            <input type="text" id="filter-search-input" placeholder="Search Tirupati, Araku, Gandikota, Srisailam..." class="w-full glass-input rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-black text-sky-800 uppercase tracking-wider mb-1.5">Region</label>
+          <select id="filter-region-select" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none cursor-pointer">
+            <option value="all">All Regions</option>
+            <option value="Rayalaseema">Rayalaseema (Tirupati, Srisailam, Gandikota)</option>
+            <option value="Coastal Andhra">Coastal Andhra (Vizag, Godavari, Vijayawada)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-black text-sky-800 uppercase tracking-wider mb-1.5">Duration</label>
+          <select id="filter-duration-select" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none cursor-pointer">
+            <option value="all">Any Duration</option>
+            <option value="short">Weekend & Short (3-4 Days)</option>
+            <option value="medium">Classic Week (5-6 Days)</option>
+            <option value="long">Grand Circuit (7+ Days)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-black text-sky-800 uppercase tracking-wider mb-1.5">
+            <span>Max Price / Traveler</span>
+            <span id="price-slider-val" class="text-sky-600 font-black">₹3,34,000</span>
+          </div>
+          <input type="range" id="price-range-slider" min="300" max="1500" step="50" value="1500" class="w-full cursor-pointer" />
+        </div>
+
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-sky-100">
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-sky-800 font-bold">Sort by:</label>
+          <select id="sort-by-select" class="glass-input rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold outline-none cursor-pointer">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="duration">Trip Duration</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setViewMode('grid')" id="view-grid-btn" class="glass-btn-primary p-2 rounded-xl text-white text-xs" title="Grid View">
+            <i class="fa-solid fa-grip"></i>
+          </button>
+          <button onclick="setViewMode('list')" id="view-list-btn" class="glass-btn p-2 rounded-xl text-slate-600 text-xs" title="List View">
+            <i class="fa-solid fa-list"></i>
+          </button>
+          <button onclick="resetFilters()" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-sky-800 font-bold transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tours Grid Container -->
+    <div id="tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Injected dynamically via js/app.js -->
+    </div>
+
+  </section>
+
+
+  <!-- ================= INTERACTIVE DESTINATION MAP EXPLORER ================= -->
+  <section id="map-section" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-black uppercase tracking-wider text-sky-600">
+          <i class="fa-solid fa-earth-asia"></i> Explore Across Andhra Pradesh & South India
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading mt-1">
+          Interactive Destination Explorer Map
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+          Click any glowing light blue pin to view live pricing, temple highlights, and tour packages.
+        </p>
+      </div>
+
+      <!-- Leaflet Map Container -->
+      <div class="glass-panel p-3 sm:p-5 rounded-3xl border border-sky-200 shadow-2xl relative bg-white/90">
+        <div id="world-map" class="shadow-inner"></div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-2">
+          <div class="flex items-center gap-2 text-xs text-black font-black">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-sky-500"></span> Iconic Temple/Scenic Pin</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-cyan-500"></span> Verified Route</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="focusMapOnTour('tour-tirupati-srikalahasti')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🕉️ Tirupati & Srikalahasti
+            </button>
+            <button onclick="focusMapOnTour('tour-srisailam-jyotirlinga')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🔱 Srisailam Jyotirlinga
+            </button>
+            <button onclick="focusMapOnTour('tour-araku-lambasingi')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              ☕ Araku & Borra Caves
+            </button>
+            <button onclick="focusMapOnTour('tour-gandikota-belum-lepakshi')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🏞️ Gandikota Canyon
+            </button>
+            <button onclick="focusMapOnTour('tour-papikondalu-rajahmundry-maredumilli')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🚢 Papikondalu River
+            </button>
+            <button onclick="focusMapOnTour('tour-visakhapatnam-coastal')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🌊 Vizag Beaches
+            </button>
+            <button onclick="focusMapOnTour('tour-ahobilam-mantralayam')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🦁 Ahobilam & Mantralayam
+            </button>
+            <button onclick="focusMapOnTour('tour-vijayawada-amaravati-undavalli')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🏛️ Vijayawada & Amaravati
+            </button>
+            <button onclick="focusMapOnTour('tour-horsley-talakona-chandragiri')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              🌲 Horsley Hills & Talakona
+            </button>
+            <button onclick="focusMapOnTour('tour-nagarjunakonda-dam-heritage')" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-black font-black transition">
+              ☸️ Nagarjunakonda Island
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= CUSTOM AI TRIP PLANNER ================= -->
+  <section id="planner-section" class="py-20 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black mb-3 border border-sky-300">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Itinerary Architect
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading">
+        Craft Your Custom South Indian Journey
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+        Answer 3 quick preferences and let our intelligent engine craft your day-by-day dream pilgrimage & nature trip.
+      </p>
+    </div>
+
+    <!-- Planner Wizard Container -->
+    <div class="glass-panel p-6 sm:p-10 rounded-3xl border border-sky-200 shadow-2xl max-w-4xl mx-auto bg-white/95">
+      
+      <div class="w-full bg-sky-100 h-2.5 rounded-full mb-8 overflow-hidden">
+        <div id="planner-progress-bar" class="bg-gradient-to-r from-sky-500 via-cyan-500 to-blue-600 h-full w-1/3 transition-all duration-500"></div>
+      </div>
+
+      <div id="planner-form-container">
+        
+        <!-- Step 1 -->
+        <div id="planner-step-1" class="space-y-6">
+          <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center font-black">1</span>
+            What style of experience inspires you?
+          </h3>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div onclick="selectPlannerOption('vibe', 'Spiritual & Religious', this)" class="planner-chip p-4 rounded-2xl glass-panel border-2 border-sky-500 text-sky-600 cursor-pointer text-center transition">
+              <i class="fa-solid fa-hands-praying text-2xl mb-2 block text-sky-500"></i>
+              <span class="font-black text-xs block text-slate-900">Spiritual & Temples</span>
+              <span class="text-[10px] text-slate-500">Tirupati, Srisailam & Ahobilam</span>
+            </div>
+
+            <div onclick="selectPlannerOption('vibe', 'Natural & Scenic', this)" class="planner-chip p-4 rounded-2xl glass-panel cursor-pointer text-center transition">
+              <i class="fa-solid fa-mountain-sun text-2xl mb-2 block text-cyan-600"></i>
+              <span class="font-black text-xs block text-slate-900">Hill Stations & Valleys</span>
+              <span class="text-[10px] text-slate-500">Araku Valley & Lambasingi</span>
+            </div>
+
+            <div onclick="selectPlannerOption('vibe', 'Canyons & Caves', this)" class="planner-chip p-4 rounded-2xl glass-panel cursor-pointer text-center transition">
+              <i class="fa-solid fa-gem text-2xl mb-2 block text-blue-600"></i>
+              <span class="font-black text-xs block text-slate-900">Canyons & Caves</span>
+              <span class="text-[10px] text-slate-500">Gandikota & Belum Caves</span>
+            </div>
+
+            <div onclick="selectPlannerOption('vibe', 'River Cruise & Eco-Tourism', this)" class="planner-chip p-4 rounded-2xl glass-panel cursor-pointer text-center transition">
+              <i class="fa-solid fa-ship text-2xl mb-2 block text-sky-600"></i>
+              <span class="font-black text-xs block text-slate-900">River Cruises & Forests</span>
+              <span class="text-[10px] text-slate-500">Papikondalu & Maredumilli</span>
+            </div>
+
+            <div onclick="selectPlannerOption('vibe', 'Coastal & Heritage', this)" class="planner-chip p-4 rounded-2xl glass-panel cursor-pointer text-center transition">
+              <i class="fa-solid fa-umbrella-beach text-2xl mb-2 block text-cyan-700"></i>
+              <span class="font-black text-xs block text-slate-900">Coastal & Buddhist</span>
+              <span class="text-[10px] text-slate-500">Vizag Beaches & Amaravati</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-4">
+            <button onclick="nextPlannerStep(2)" class="glass-btn-primary px-6 py-2.5 rounded-xl text-white font-black text-xs transition shadow-lg flex items-center gap-2">
+              Next Step <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="planner-step-2" class="space-y-6 hidden">
+          <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center font-black">2</span>
+            Select Target Region & Exploration Pace
+          </h3>
+
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-2">Select Preferred Region</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div onclick="selectPlannerOption('region', 'Rayalaseema (Tirupati, Srisailam, Gandikota)', this)" class="planner-chip p-3 rounded-xl glass-panel border-2 border-sky-500 text-sky-600 cursor-pointer text-center font-bold text-xs transition">
+                🕉️ Rayalaseema (Tirupati, Srisailam, Gandikota)
+              </div>
+              <div onclick="selectPlannerOption('region', 'Coastal Andhra (Araku, Vizag, Godavari)', this)" class="planner-chip p-3 rounded-xl glass-panel cursor-pointer text-center font-bold text-xs text-slate-800 transition">
+                🌴 Coastal Andhra (Araku, Vizag, Godavari)
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-2">Exploration Pace</label>
+            <div class="grid grid-cols-3 gap-3">
+              <div onclick="selectPlannerOption('pace', 'Slow & Immersive', this)" class="planner-chip p-3 rounded-xl glass-panel cursor-pointer text-center text-xs font-bold text-slate-800 transition">
+                Slow & Relaxed
+              </div>
+              <div onclick="selectPlannerOption('pace', 'Balanced', this)" class="planner-chip p-3 rounded-xl glass-panel border-2 border-sky-500 text-sky-600 cursor-pointer text-center text-xs font-bold transition">
+                Balanced (Recommended)
+              </div>
+              <div onclick="selectPlannerOption('pace', 'Fast-Paced Explorer', this)" class="planner-chip p-3 rounded-xl glass-panel cursor-pointer text-center text-xs font-bold text-slate-800 transition">
+                High Activity Explorer
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4">
+            <button onclick="nextPlannerStep(1)" class="glass-btn px-5 py-2.5 rounded-xl text-slate-800 text-xs font-bold transition">
+              Back
+            </button>
+            <button onclick="nextPlannerStep(3)" class="glass-btn-primary px-6 py-2.5 rounded-xl text-white font-black text-xs transition shadow-lg flex items-center gap-2">
+              Next Step <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="planner-step-3" class="space-y-6 hidden">
+          <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center font-black">3</span>
+            Duration, Travelers & Accommodation Tier
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-800 mb-1">Trip Duration</label>
+              <select onchange="plannerState.duration = parseInt(this.value)" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none">
+                <option value="3">3 Days / 2 Nights</option>
+                <option value="4" selected>4 Days / 3 Nights</option>
+                <option value="5">5 Days / 4 Nights</option>
+                <option value="7">7 Days / 6 Nights</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-800 mb-1">Number of Travelers</label>
+              <select onchange="plannerState.travelers = parseInt(this.value)" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none">
+                <option value="1">Solo Traveler</option>
+                <option value="2" selected>2 Travelers (Couple / Friends)</option>
+                <option value="4">4 Travelers (Small Family/Group)</option>
+                <option value="6">6+ Travelers (Private Group)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-2">Accommodation & Seva Tier</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div onclick="selectPlannerOption('budgetTier', 'Standard Heritage', this)" class="planner-chip p-3 rounded-xl glass-panel cursor-pointer transition">
+                <span class="font-bold text-xs text-slate-900 block">Standard Heritage</span>
+                <span class="text-[10px] text-slate-500">3 & 4-Star Hotels</span>
+              </div>
+              <div onclick="selectPlannerOption('budgetTier', 'Premium Heritage', this)" class="planner-chip p-3 rounded-xl glass-panel border-2 border-sky-500 text-sky-600 cursor-pointer transition">
+                <span class="font-bold text-xs text-slate-900 block">Premium VIP</span>
+                <span class="text-[10px] text-sky-600 font-bold">5-Star Resorts & VIP Darshan</span>
+              </div>
+              <div onclick="selectPlannerOption('budgetTier', 'Maharaja VIP Palaces & Jets', this)" class="planner-chip p-3 rounded-xl glass-panel cursor-pointer transition">
+                <span class="font-bold text-xs text-blue-700 block">Royal Signature</span>
+                <span class="text-[10px] text-slate-500">Private Chauffeur & Heli-Transfer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4">
+            <button onclick="nextPlannerStep(2)" class="glass-btn px-5 py-2.5 rounded-xl text-slate-800 text-xs font-bold transition">
+              Back
+            </button>
+            <button onclick="generateCustomTrip()" class="glass-btn-primary px-8 py-3 rounded-xl text-white font-black text-sm transition shadow-xl flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate My Custom Itinerary
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="planner-results" class="hidden"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= TRAVELER REVIEWS ================= -->
+  <section id="testimonials-section" class="py-20 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs font-black uppercase tracking-wider text-sky-600">
+          <i class="fa-solid fa-star"></i> Real Experiences
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading mt-1">
+          Stories From India Travelers
+        </h2>
+      </div>
+      <button onclick="openReviewModal()" class="glass-btn px-4 py-2.5 rounded-xl text-slate-800 text-xs font-bold transition flex items-center gap-2 self-start sm:self-auto">
+        <i class="fa-solid fa-pen-nib text-sky-600"></i> Write a Review
+      </button>
+    </div>
+
+    <div id="testimonials-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+
+  <!-- ================= HERITAGE STORIES / BLOG ================= -->
+  <section id="blog-section" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-black uppercase tracking-wider text-sky-600">
+          Heritage Insights
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading mt-1">
+          India Travel Stories & Culture Guides
+        </h2>
+      </div>
+
+      <div id="blog-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section id="faq-section" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center mb-10">
+      <span class="text-xs font-black uppercase tracking-wider text-sky-600">Common Inquiries</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading mt-1">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="relative mb-6">
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-sky-400 text-xs"></i>
+      <input type="text" id="faq-search-input" placeholder="Search questions (e.g. visa, flights, houseboats, cancellations)..." class="w-full glass-input rounded-2xl pl-10 pr-4 py-3 text-xs text-slate-900 font-bold placeholder-slate-400 outline-none" />
+    </div>
+
+    <div id="faqs-container" class="space-y-3"></div>
+  </section>
+
+
+  <!-- ================= VIP NEWSLETTER ================= -->
+  <section class="py-16 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 glass-panel p-8 sm:p-12 rounded-3xl border border-sky-300 bg-white/95">
+      <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-300 text-sky-600 flex items-center justify-center mx-auto mb-4 text-xl">
+        <i class="fa-solid fa-om"></i>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
+        Join the <span class="brand-stylish-logo text-2xl sm:text-3xl text-slate-900">Go to a <span class="brand-trip-styled">TRIP</span></span> Royal Club
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mt-2 mb-6 font-medium">
+        Receive exclusive private invitation-only palace openings, secret festival dates, and bespoke India travel guides directly in your inbox.
+      </p>
+
+      <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+        <input type="email" id="newsletter-email" placeholder="Enter your email address..." required class="flex-1 glass-input rounded-xl px-4 py-3 text-xs text-slate-900 font-bold placeholder-slate-400 outline-none" />
+        <button type="submit" class="glass-btn-primary px-6 py-3 rounded-xl text-white font-black text-xs shadow-lg transition flex-shrink-0">
+          Subscribe & Get ₹10,000 Off
+        </button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="text-slate-600 text-xs pt-16 pb-12 border-t border-sky-200 relative glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+        
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md">
+              <i class="fa-solid fa-om font-bold"></i>
+            </div>
+            <span class="brand-stylish-logo text-xl text-slate-900">
+              Go to a <span class="brand-trip-styled">TRIP</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 max-w-sm leading-relaxed font-medium">
+            India's premier luxury heritage travel platform curating royal palace stays, backwater houseboats, Himalayan expeditions, and cultural journeys.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="glass-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-sky-600 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="glass-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-sky-600 transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="glass-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-sky-600 transition"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="glass-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-sky-600 transition"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-3">Iconic Journeys</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Tirupati & Srikalahasti</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Srisailam Jyotirlinga</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Araku Valley & Borra Caves</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Gandikota Grand Canyon</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Papikondalu River Cruise</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-3">Styles & Trails</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Spiritual & Jyotirlinga</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Eastern Ghats Hill Stations</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Godavari River Cruises</a></li>
+            <li><a href="#tours-section" class="hover:text-sky-600 transition">Buddhist Heritage Trails</a></li>
+            <li><a href="#planner-section" class="hover:text-sky-600 transition">AI Itinerary Planner</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-3">Royal Concierge</h4>
+          <ul class="space-y-2 font-medium">
+            <li><span class="text-slate-900 font-bold block">📞 +91 (800) 867-9243</span></li>
+            <li><span class="text-slate-900 font-bold block">✉️ namaste@gotoatrip.luxury</span></li>
+            <li><a href="#" class="hover:text-sky-600 transition">Ministry of Tourism Certified</a></li>
+            <li class="pt-2 flex flex-col sm:flex-row flex-wrap gap-2">
+              <a href="user-login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs transition shadow-sm" title="Tourist / User Login">
+                <i class="fa-solid fa-circle-user text-white"></i> Tourist Sign In
+              </a>
+              <a href="partner-login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-black text-xs transition shadow-sm" title="Rooms & Travel Partner Sign In & Registration">
+                <i class="fa-solid fa-handshake text-white"></i> Partner Sign In
+              </a>
+              <a href="agent-login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-xs transition border border-amber-300 shadow-sm" title="Manager, Admin & Host Combined Gateway">
+                <i class="fa-solid fa-user-shield text-amber-700"></i> Staff Gateway
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-sky-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 font-medium">
+        <p>© 2026 Go to a TRIP Expeditions India Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span>🔒 256-Bit SSL Encrypted Booking</span>
+          <span>•</span>
+          <span>🇮🇳 Incredible India Verified Partner</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================= MODALS CONTAINER ================= -->
+
+  <!-- 1. Fullscreen Cinematic Video Reel Modal -->
+  <div id="cinematic-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div id="cinematic-modal-content" class="modal-content-wrapper w-full max-w-5xl"></div>
+  </div>
+
+  <!-- 2. Deep Tour Detail Modal -->
+  <div id="tour-detail-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-content-wrapper relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl my-auto bg-white/95">
+      <button onclick="closeTourModal()" class="glass-btn absolute top-4 right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center text-slate-700 hover:text-slate-950 transition">
+        ✕
+      </button>
+      <div id="tour-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 3. Dynamic Booking Engine Modal -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-content-wrapper relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-panel border border-sky-300 rounded-3xl shadow-2xl my-auto bg-white/95">
+      <div id="booking-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 4. Booking Confirmation Voucher Modal -->
+  <div id="voucher-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-content-wrapper relative w-full max-w-xl max-h-[90vh] overflow-y-auto my-auto">
+      <div id="voucher-content"></div>
+    </div>
+  </div>
+
+  <!-- 5. Write a Review Modal -->
+  <div id="review-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="modal-content-wrapper relative w-full max-w-md glass-panel border border-sky-200 rounded-3xl p-6 shadow-2xl bg-white/95">
+      <div class="flex items-center justify-between border-b border-sky-200 pb-3 mb-4">
+        <h3 class="text-base font-black text-slate-900">Share Your India Experience</h3>
+        <button onclick="closeReviewModal()" class="text-slate-400 hover:text-slate-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="handleReviewSubmit(event)" class="space-y-3">
+        <input type="text" id="review-name" placeholder="Your Name" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none" />
+        <input type="text" id="review-location" placeholder="City & Country (e.g. Mumbai, India / London, UK)" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none" />
+        <input type="text" id="review-tour-name" placeholder="India Journey Name (e.g. Royal Rajasthan)" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none" />
+        <input type="text" id="review-title" placeholder="Review Headline" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none" />
+        <textarea id="review-comment" placeholder="Tell us about your highlights and royal experience..." rows="3" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-medium outline-none"></textarea>
+        <button type="submit" class="glass-btn-primary w-full py-2.5 rounded-xl text-white font-black text-xs shadow-lg transition">
+          Submit Verified Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Wishlist Side Drawer -->
+  <div id="wishlist-overlay" onclick="closeWishlistDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden transition-opacity"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-sm glass-panel border-l border-sky-200 z-50 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 shadow-2xl bg-white/95">
+    <div>
+      <div class="flex items-center justify-between border-b border-sky-200 pb-4 mb-4">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-heart text-rose-500"></i>
+          <h3 class="font-black text-slate-900 text-base">Your Saved India Journeys</h3>
+        </div>
+        <button onclick="closeWishlistDrawer()" class="glass-btn w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 transition">
+          ✕
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="space-y-3 overflow-y-auto max-h-[70vh] pr-1"></div>
+    </div>
+    <div class="pt-4 border-t border-sky-200">
+      <button onclick="closeWishlistDrawer()" class="glass-btn w-full py-2.5 rounded-xl text-slate-800 text-xs font-bold transition">
+        Continue Browsing
+      </button>
+    </div>
+  </aside>
+
+  <!-- 7. Authentication Modal (Login / Sign Up) -->
+  <div id="auth-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-content-wrapper relative w-full max-w-md my-auto">
+      <div id="auth-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 8. User Profile & Bookings Modal -->
+  <div id="user-profile-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-content-wrapper relative w-full max-w-2xl my-auto">
+      <div id="user-profile-modal-content"></div>
+    </div>
+  </div>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- QRCode.js Library for Valid Ticket QR Code Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

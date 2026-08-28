@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorized Partner Sign In & Registration | Go to a TRIP</title>
+  <meta name="description" content="Authorized Rooms and Travel Partner Gateway for Go to a TRIP. Sign in to your partner operations deck or register your hotel, resort, or vehicle fleet." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              900: '#0c4a6e',
+            },
+            royal: {
+              gold: '#d97706',
+              amber: '#b45309',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .partner-glow {
+      position: fixed;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .auth-tab-btn.active {
+      background: #ffffff !important;
+      color: #0284c7 !important;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15);
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f7ff] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient Background Glows -->
+  <div class="partner-glow bg-amber-300 -top-32 -left-32"></div>
+  <div class="partner-glow bg-sky-400 -bottom-32 -right-32"></div>
+
+  <!-- Header Navigation -->
+  <header class="w-full bg-white/90 backdrop-blur-xl border-b border-sky-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-sky-100 border border-sky-300 p-[2px] shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-om text-lg group-hover:rotate-12 transition-transform duration-300"></i>
+          </div>
+        </div>
+        <div>
+          <span class="brand-stylish-logo text-xl text-slate-950 font-black">
+            Go to a <span class="brand-trip-styled text-sky-600 font-black tracking-wider">TRIP</span>
+          </span>
+          <span class="text-[9px] tracking-widest text-amber-800 block -mt-0.5 font-black uppercase">🏨/🚕 Authorized Partner Gateway</span>
+        </div>
+      </a>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="index.html" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-black text-slate-800 hover:text-sky-700 transition flex items-center gap-1.5 shadow-sm border border-slate-200 bg-white/80">
+          <i class="fa-solid fa-arrow-left text-sky-600"></i>
+          <span class="hidden sm:inline">Back to Website</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Login & Sign Up View -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex items-center justify-center">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center">
+      
+      <!-- Left Value Proposition Column -->
+      <div class="lg:col-span-6 space-y-6 text-left">
+        
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold shadow-sm">
+          <i class="fa-solid fa-handshake text-amber-700"></i> Authorized Partner Ecosystem
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 font-heading tracking-tight leading-tight">
+          Grow Your Hospitality & Fleet Enterprise
+        </h1>
+
+        <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+          Join the premier luxury and Vedic tourism network across Andhra Pradesh & South India. Receive guaranteed high-tier tourist bookings, automate check-ins & pick-ups, and enjoy weekly automated bank settlements.
+        </p>
+
+        <!-- Feature Highlights Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          
+          <div class="p-4 rounded-2xl bg-white/90 border border-amber-200 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm flex-shrink-0 font-black shadow-inner">
+              🏨
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Room & Hotel Partners</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Contracted room blocks, real-time check-in validation, and zero booking friction.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/90 border border-sky-200 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm flex-shrink-0 font-black shadow-inner">
+              🚕
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Travel & Fleet Partners</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">VIP passenger manifests, Chauffeur & toll allowances, live pick-up and drop tracking.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/90 border border-emerald-200 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm flex-shrink-0 font-black shadow-inner">
+              <i class="fa-solid fa-wallet"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Automated Weekly Payouts</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">100% verified escrow transfers directly to your registered bank account every Monday.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/90 border border-indigo-200 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm flex-shrink-0 font-black shadow-inner">
+              <i class="fa-solid fa-headset"></i>
+            </span>
+            <div>
+              <h4 class="text-xs font-black text-slate-900">Dedicated Operations Hub</h4>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">Direct channel with Regional Operations Managers for issue resolution and priority fleet allotment.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Trust Stats Bar -->
+        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center text-[10px] ring-2 ring-white">🏨</div>
+              <div class="w-8 h-8 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center text-[10px] ring-2 ring-white">🚕</div>
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-[10px] ring-2 ring-white">₹</div>
+            </div>
+            <div>
+              <span class="font-black text-slate-900 block">150+ Authorized Partners</span>
+              <span class="text-[10px] text-slate-500 font-medium">Active in Tirupati, Vizag, Amaravati, Srisailam & Coastal Hubs</span>
+            </div>
+          </div>
+          <span class="text-emerald-700 font-black text-xs flex items-center gap-1">
+            <i class="fa-solid fa-circle-check"></i> Verified Network
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Right Interactive Form Column -->
+      <div class="lg:col-span-6 w-full">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border-2 border-sky-300 bg-white/98 shadow-2xl relative text-left">
+          
+          <!-- Company Brand Header inside Form Container -->
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-300 p-[2px] shadow-md flex-shrink-0">
+                <div class="w-full h-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white rounded-2xl flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-om"></i>
+                </div>
+              </div>
+              <div>
+                <span class="brand-stylish-logo text-xl font-black text-slate-950 block leading-tight">
+                  Go to a <span class="brand-trip-styled text-sky-600 font-black tracking-wider">TRIP</span>
+                </span>
+                <span class="text-[10px] uppercase font-black tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
+                  Authorized Partner Portal
+                </span>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-600 text-white flex items-center justify-center text-lg shadow-md">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+          </div>
+
+          <!-- Auth Tab Switcher (Sign In vs Sign Up) -->
+          <div class="flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mb-6">
+            <button onclick="switchAuthTab('login')" id="auth-tab-login" class="auth-tab-btn active w-1/2 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-2 text-sky-700">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Partner Sign In
+            </button>
+            <button onclick="switchAuthTab('register')" id="auth-tab-register" class="auth-tab-btn w-1/2 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+              <i class="fa-solid fa-file-signature"></i> Register Partner
+            </button>
+          </div>
+
+          <!-- ================= 1. PARTNER LOGIN FORM ================= -->
+          <div id="auth-view-login" class="space-y-4">
+            <form onsubmit="handlePartnerLogin(event)" class="space-y-4">
+              
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Partner Email / Authorized ID *</label>
+                <div class="relative">
+                  <input type="text" id="login-partner-id" placeholder="partner@tajtirupati.com or PTR-ROOM-8821" required class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                  <i class="fa-solid fa-envelope absolute left-3 top-3 text-xs text-slate-400"></i>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[10px] uppercase font-bold text-slate-600">Partner Security Password *</label>
+                  <a href="#" onclick="alert('For password resets, please contact your Regional Operations Manager or email partner-support@gotoatrip.com'); return false;" class="text-[10px] text-sky-600 font-bold hover:underline">Forgot password?</a>
+                </div>
+                <div class="relative">
+                  <input type="password" id="login-partner-password" placeholder="••••••••" required class="w-full glass-input rounded-xl pl-9 pr-10 py-2.5 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                  <i class="fa-solid fa-lock absolute left-3 top-3 text-xs text-slate-400"></i>
+                  <button type="button" onclick="togglePasswordVisibility('login-partner-password', this)" class="absolute right-3 top-3 text-slate-400 hover:text-slate-700 text-xs">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-1">
+                <label class="flex items-center gap-2 cursor-pointer text-slate-600">
+                  <input type="checkbox" id="partner-remember-me" checked class="w-3.5 h-3.5 text-sky-600 rounded" />
+                  <span class="font-bold">Remember Partner Session</span>
+                </label>
+              </div>
+
+              <button type="submit" id="partner-login-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Operations Deck
+              </button>
+
+            </form>
+
+            <!-- Quick Demo Login Fast Previews -->
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <span class="text-[10px] uppercase font-extrabold text-slate-400 block mb-2 tracking-wider">Fast 1-Click Demo Partner Access</span>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="fillDemoCredentials('room')" class="p-2.5 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-left transition flex items-center gap-2">
+                  <span class="text-base">🏨</span>
+                  <div>
+                    <span class="font-black text-slate-900 block text-[11px]">Room Partner</span>
+                    <span class="text-[9px] text-sky-700 font-bold block">Taj Tirupati Suites</span>
+                  </div>
+                </button>
+                <button type="button" onclick="fillDemoCredentials('travel')" class="p-2.5 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-left transition flex items-center gap-2">
+                  <span class="text-base">🚕</span>
+                  <div>
+                    <span class="font-black text-slate-900 block text-[11px]">Travel Partner</span>
+                    <span class="text-[9px] text-amber-800 font-bold block">Royal Deccan Fleets</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ================= 2. PARTNER REGISTRATION FORM ================= -->
+          <div id="auth-view-register" class="hidden space-y-4">
+            <form onsubmit="handlePartnerSignUp(event)" class="space-y-3 text-xs">
+              
+              <!-- Partner Classification Selector -->
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-1">Select Partner Classification *</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-sky-300 bg-sky-50/80 cursor-pointer font-black text-slate-900 hover:border-sky-500 transition">
+                    <input type="radio" name="signup-partner-type" value="room" checked onchange="handlePartnerTypeSelection(this.value)" class="text-sky-600" />
+                    <span>🏨 Room & Hotel Partner</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/80 cursor-pointer font-black text-slate-900 hover:border-amber-500 transition">
+                    <input type="radio" name="signup-partner-type" value="travel" onchange="handlePartnerTypeSelection(this.value)" class="text-amber-600" />
+                    <span>🚕 Travel & Fleet Partner</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Travel Partner Sub-Type (Individual Driver vs Fleet Agency) -->
+              <div id="signup-travel-subtype-box" class="hidden space-y-1.5 p-3 rounded-2xl bg-amber-50/80 border-2 border-amber-300">
+                <label class="block text-[10px] uppercase font-black text-amber-950">
+                  <i class="fa-solid fa-id-card text-amber-700 mr-1"></i> Travel Partner Operating Classification *
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border-2 border-amber-200 cursor-pointer font-black text-slate-900 hover:border-amber-400 transition">
+                    <input type="radio" name="signup-travel-subtype" value="individual" checked class="text-amber-600" />
+                    <div>
+                      <span class="text-xs block">👤 Individual Driver</span>
+                      <span class="text-[9px] text-slate-500 font-normal">Self-operated car / Innova</span>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border-2 border-amber-200 cursor-pointer font-black text-slate-900 hover:border-amber-400 transition">
+                    <input type="radio" name="signup-travel-subtype" value="agency" class="text-amber-600" />
+                    <div>
+                      <span class="text-xs block">🏢 Fleet Agency</span>
+                      <span class="text-[9px] text-slate-500 font-normal">Multi-vehicle transport fleet</span>
+                    </div>
+                  </label>
+                </div>
+                <p class="text-[10px] text-amber-900 font-medium">All vehicle registrations & commercial driver licenses will be verified by the Operations Manager.</p>
+              </div>
+
+              <div>
+                <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Commercial Entity / Business Name *</label>
+                <input type="text" id="signup-biz-name" placeholder="e.g. Tirumala Royal Chauffeurs" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Proprietor / Driver Name *</label>
+                  <input type="text" id="signup-owner-name" placeholder="e.g. V. Ramesh Reddy" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Operating Zone / Hub *</label>
+                  <select id="signup-zone" class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm">
+                    <option value="Tirupati & Rayalaseema">Tirupati & Rayalaseema</option>
+                    <option value="Visakhapatnam & Coastal">Visakhapatnam & Coastal</option>
+                    <option value="Amaravati & Central">Amaravati & Central</option>
+                    <option value="All Andhra Pradesh & South">All Andhra Pradesh & South</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Official Work Email *</label>
+                  <input type="email" id="signup-email" placeholder="contact@property.com" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Emergency WhatsApp / Phone *</label>
+                  <input type="tel" id="signup-phone" placeholder="+91 98490 11223" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Account Password *</label>
+                  <input type="password" id="signup-password" placeholder="••••••••" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">GSTIN / Registration No. *</label>
+                  <input type="text" id="signup-gstin" placeholder="37AAAAA0000A1Z5" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 uppercase shadow-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Bank Name & Branch *</label>
+                  <input type="text" id="signup-bank-name" placeholder="HDFC Bank - Tirupati" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-600 mb-0.5">Bank Account No. *</label>
+                  <input type="text" id="signup-bank-acc" placeholder="501002938192" required class="w-full glass-input rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none border border-slate-200 focus:border-sky-500 shadow-sm" />
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-600">
+                  <input type="checkbox" required checked class="w-3.5 h-3.5 text-sky-600 rounded mt-0.5" />
+                  <span>I accept the <a href="#" class="text-sky-600 font-bold underline">Partner Operating Agreement</a> and weekly escrow settlement terms.</span>
+                </label>
+              </div>
+
+              <button type="submit" id="partner-signup-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-black text-xs shadow-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 mt-2">
+                <i class="fa-solid fa-file-circle-check"></i> Submit Application for Manager Approval
+              </button>
+
+            </form>
+          </div>
+
+          <!-- Security Footer -->
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-check text-emerald-600"></i> RSA-4096 Encrypted Settlement Network
+            </span>
+            <span class="font-mono text-[10px]">PTR-GATEWAY-2026</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-sky-100 bg-white/60">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 Go to a TRIP Expeditions Ltd. • Authorized Hospitality & Transport Network</p>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="hover:text-sky-600 font-bold">Tourist Website</a>
+        <span>•</span>
+        <a href="partner.html" class="hover:text-amber-600 font-bold">Partner Operations Deck</a>
+        <span>•</span>
+        <a href="user-login.html" class="hover:text-sky-600 font-bold">Tourist Sign In</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+  <!-- Partner Authentication Script -->
+  <script>
+    const DEFAULT_PARTNERS = {
+      "partner-room-01": {
+        id: "partner-room-01",
+        partnerCode: "PTR-ROOM-8821",
+        name: "Taj Tirupati Luxury Suites",
+        owner: "K. Sreenivasa Rao",
+        type: "room",
+        travelSubtype: null,
+        status: "active",
+        approvalStatus: "approved",
+        appliedAt: "Aug 15, 2026 • 10:00 AM",
+        approvedBy: "Regional Operations Manager",
+        approvedAt: "Aug 15, 2026 • 11:30 AM",
+        zone: "Tirupati & Rayalaseema",
+        email: "partner@tajtirupati.com",
+        phone: "+91 98480 22334",
+        gstin: "37AAACT1982K1Z5",
+        bankName: "HDFC Bank Limited",
+        accountNumberMasked: "•••• •••• 9924",
+        ifsc: "HDFC0001842",
+        capacityText: "45 Luxury Suites & Deluxe Rooms",
+        inventory: [
+          { name: "Executive Divine Suite", rate: 4800, count: 18, booked: 0, desc: "King Bed, Balcony, Free Satvik Breakfast" },
+          { name: "Royal Temple View Deluxe", rate: 6500, count: 20, booked: 0, desc: "Direct Tirumala Hill View, Luxury Jacuzzi" },
+          { name: "Presidential Spiritual Villa", rate: 12500, count: 7, booked: 0, desc: "3 Bedrooms, Private Chauffeur & VIP Lounge" }
+        ]
+      },
+      "partner-travel-01": {
+        id: "partner-travel-01",
+        partnerCode: "PTR-TRVL-4492",
+        name: "Royal Deccan Chauffeurs & Fleets",
+        owner: "M. Jagadish Kumar",
+        type: "travel",
+        travelSubtype: "agency",
+        status: "active",
+        approvalStatus: "approved",
+        appliedAt: "Aug 16, 2026 • 09:30 AM",
+        approvedBy: "Regional Operations Manager",
+        approvedAt: "Aug 16, 2026 • 10:45 AM",
+        zone: "Tirupati, Rayalaseema & Coastal AP",
+        email: "dispatch@royaldeccantravels.com",
+        phone: "+91 98490 88771",
+        gstin: "37AABCR4419M1Z8",
+        bankName: "State Bank of India",
+        accountNumberMasked: "•••• •••• 4182",
+        ifsc: "SBIN0004921",
+        capacityText: "24 Luxury Innovas & Volvo Coaches",
+        inventory: [
+          { name: "Toyota Innova Crysta AC (7-Seater)", rate: 3800, count: 12, booked: 0, desc: "Captains Chairs, Climate Control AC, English/Telugu Chauffeur" },
+          { name: "Force Urbania Luxury Cruiser (13-Seater)", rate: 5800, count: 8, booked: 0, desc: "Reclining Executive Seats, Luggage Bay, Tirumala Ghat Certified" },
+          { name: "Volvo 9600 Multi-Axle Coach", rate: 16000, count: 4, booked: 0, desc: "45-Seater Air-Suspension Intercity Tour Cruiser" }
+        ]
+      }
+    };
+
+    function getRegisteredPartners() {
+      const data = localStorage.getItem("gotoatrip_registered_partners");
+      if (!data) {
+        saveRegisteredPartners(DEFAULT_PARTNERS);
+        return DEFAULT_PARTNERS;
+      }
+      try {
+        const parsed = JSON.parse(data);
+        let modified = false;
+        Object.keys(DEFAULT_PARTNERS).forEach(k => {
+          if (!parsed[k]) {
+            parsed[k] = DEFAULT_PARTNERS[k];
+            modified = true;
+          } else {
+            if (!parsed[k].approvalStatus) {
+              parsed[k].approvalStatus = "approved";
+              modified = true;
+            }
+            if (!parsed[k].status) {
+              parsed[k].status = "active";
+              modified = true;
+            }
+          }
+        });
+        if (modified) saveRegisteredPartners(parsed);
+        return parsed;
+      } catch (e) {
+        saveRegisteredPartners(DEFAULT_PARTNERS);
+        return DEFAULT_PARTNERS;
+      }
+    }
+
+    function saveRegisteredPartners(partners) {
+      localStorage.setItem("gotoatrip_registered_partners", JSON.stringify(partners));
+    }
+
+    // Dynamic travel sub-type toggle
+    function handlePartnerTypeSelection(type) {
+      const subtypeBox = document.getElementById("signup-travel-subtype-box");
+      if (subtypeBox) {
+        if (type === "travel") {
+          subtypeBox.classList.remove("hidden");
+        } else {
+          subtypeBox.classList.add("hidden");
+        }
+      }
+    }
+    window.handlePartnerTypeSelection = handlePartnerTypeSelection;
+
+    function switchAuthTab(tab) {
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabRegister = document.getElementById('auth-tab-register');
+      const loginView = document.getElementById('auth-view-login');
+      const registerView = document.getElementById('auth-view-register');
+
+      if (tab === 'login') {
+        loginView.classList.remove('hidden');
+        registerView.classList.add('hidden');
+        tabLogin.classList.add('active', 'text-sky-700');
+        tabLogin.classList.remove('text-slate-600');
+        tabRegister.classList.remove('active', 'text-sky-700');
+        tabRegister.classList.add('text-slate-600');
+      } else {
+        loginView.classList.add('hidden');
+        registerView.classList.remove('hidden');
+        tabRegister.classList.add('active', 'text-sky-700');
+        tabRegister.classList.remove('text-slate-600');
+        tabLogin.classList.remove('active', 'text-sky-700');
+        tabLogin.classList.add('text-slate-600');
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btnEl.innerHTML = `<i class="fa-regular fa-eye-slash text-slate-600"></i>`;
+      } else {
+        input.type = 'password';
+        btnEl.innerHTML = `<i class="fa-regular fa-eye"></i>`;
+      }
+    }
+
+    function fillDemoCredentials(type) {
+      switchAuthTab('login');
+      const idInput = document.getElementById('login-partner-id');
+      const passInput = document.getElementById('login-partner-password');
+      if (type === 'room') {
+        idInput.value = 'partner@tajtirupati.com';
+        passInput.value = 'tajroom2026';
+        showToast('🏨 Filled Taj Tirupati Suite Credentials', 'success');
+      } else {
+        idInput.value = 'dispatch@royaldeccantravels.com';
+        passInput.value = 'deccanfleet2026';
+        showToast('🚕 Filled Royal Deccan Fleet Credentials', 'success');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600 text-white' : (type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white');
+      const icon = type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-xmark' : 'fa-circle-info');
+      toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl ${bg} text-xs font-bold shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function handlePartnerLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('login-partner-id').value.trim().toLowerCase();
+      const password = document.getElementById('login-partner-password').value;
+      const partners = getRegisteredPartners();
+
+      let matchedKey = Object.keys(partners).find(k => {
+        const p = partners[k];
+        return (p.email && p.email.toLowerCase() === identifier) ||
+               (p.partnerCode && p.partnerCode.toLowerCase() === identifier) ||
+               (p.id && p.id.toLowerCase() === identifier);
+      });
+
+      if (!matchedKey) {
+        showToast('❌ No partner entity found matching these credentials. Please check email or register.', 'error');
+        return;
+      }
+
+      const activePartner = partners[matchedKey];
+      const approval = activePartner.approvalStatus || (matchedKey === 'partner-room-01' || matchedKey === 'partner-travel-01' ? 'approved' : 'pending');
+
+      if (approval === 'pending') {
+        openPendingApprovalAlertModal(activePartner);
+        return;
+      }
+
+      if (approval === 'rejected') {
+        showToast(`❌ Access Denied: Application for "${activePartner.name}" was not approved by Operations Manager.`, 'error');
+        return;
+      }
+
+      localStorage.setItem('gotoatrip_active_partner_id', matchedKey);
+      localStorage.setItem('gotoatrip_partner_session', JSON.stringify(activePartner));
+
+      showToast(`✓ Welcome ${activePartner.name}! Loading Partner Operations Deck...`, 'success');
+      setTimeout(() => {
+        window.location.href = 'partner.html';
+      }, 700);
+    }
+
+    function handlePartnerSignUp(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="signup-partner-type"]:checked').value;
+      const travelSubtype = type === "travel" ? (document.querySelector('input[name="signup-travel-subtype"]:checked')?.value || "individual") : null;
+      const name = document.getElementById('signup-biz-name').value.trim();
+      const owner = document.getElementById('signup-owner-name').value.trim();
+      const zone = document.getElementById('signup-zone').value;
+      const email = document.getElementById('signup-email').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const gstin = document.getElementById('signup-gstin').value.trim().toUpperCase();
+      const bankName = document.getElementById('signup-bank-name').value.trim();
+      const bankAcc = document.getElementById('signup-bank-acc').value.trim();
+
+      if (password.length < 4) {
+        showToast('❌ Password must be at least 4 characters long', 'error');
+        return;
+      }
+
+      const partners = getRegisteredPartners();
+      const existingKey = Object.keys(partners).find(k => partners[k].email && partners[k].email.toLowerCase() === email.toLowerCase());
+      if (existingKey) {
+        showToast('⚠️ An entity is already registered with this email. Please sign in.', 'error');
+        return;
+      }
+
+      const newId = `partner-${type}-${Date.now().toString().slice(-4)}`;
+      const partnerCode = `PTR-${type === 'room' ? 'ROOM' : 'TRVL'}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      const newPartner = {
+        id: newId,
+        partnerCode: partnerCode,
+        name: name,
+        owner: owner,
+        type: type,
+        travelSubtype: travelSubtype,
+        status: "active",
+        approvalStatus: "pending",
+        appliedAt: dateStr,
+        approvedBy: null,
+        approvedAt: null,
+        zone: zone,
+        email: email,
+        phone: phone,
+        password: password,
+        gstin: gstin,
+        bankName: bankName,
+        accountNumberMasked: "•••• •••• " + (bankAcc.match(/\d{4}$/) || ["8899"])[0],
+        ifsc: "HDFC0001842",
+        capacityText: type === "room" ? "30 Contracted Rooms" : (travelSubtype === "individual" ? "2 Dedicated Chauffeur Cabs" : "15 Transport Fleets"),
+        inventory: type === "room" ? [
+          { name: "Executive Suite", rate: 4500, count: 15, booked: 0, desc: "King Bed, Balcony, Satvik Breakfast" },
+          { name: "Deluxe Family Suite", rate: 7000, count: 15, booked: 0, desc: "2 Bedrooms with Scenic View" }
+        ] : [
+          { name: travelSubtype === "individual" ? "Dedicated AC Innova Chauffeur" : "Toyota Innova Crysta AC Fleet", rate: 3800, count: travelSubtype === "individual" ? 2 : 8, booked: 0, desc: "7-Seater AC Luxury SUV with Chauffeur" },
+          { name: travelSubtype === "individual" ? "Urbania AC Cab" : "Tempo Traveller 16S", rate: 6000, count: travelSubtype === "individual" ? 1 : 4, booked: 0, desc: "16-Seater AC Tour Carrier with Luggage Bay" }
+        ]
+      };
+
+      partners[newId] = newPartner;
+      saveRegisteredPartners(partners);
+      localStorage.setItem("gotoatrip_partner_registrations_updated", Date.now().toString());
+
+      openApplicationSubmittedModal(newPartner);
+    }
+
+    function openApplicationSubmittedModal(partner) {
+      const categoryLabel = partner.type === "room" 
+        ? "🏨 Room & Hotel Partner" 
+        : `🚕 Travel Partner (${partner.travelSubtype === "individual" ? "👤 Individual Driver" : "🏢 Fleet Agency"})`;
+
+      const modalHtml = `
+        <div id="app-submitted-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="glass-panel border-2 border-amber-400 rounded-3xl p-6 sm:p-8 bg-white/98 text-slate-900 shadow-2xl text-left max-w-md w-full space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-lg flex-shrink-0">
+                <i class="fa-solid fa-file-signature text-xl"></i>
+              </div>
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
+                  ⏳ Pending Manager Approval
+                </span>
+                <h3 class="text-base font-black text-slate-950 mt-0.5">Application Submitted</h3>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Partner Code:</span>
+                <span class="font-mono font-black text-amber-950">${partner.partnerCode}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Entity / Driver:</span>
+                <span class="font-black text-slate-900">${partner.name} (${partner.owner})</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Classification:</span>
+                <span class="font-bold text-sky-800">${categoryLabel}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Operating Zone:</span>
+                <span class="font-bold text-slate-800">${partner.zone}</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+              <p class="font-bold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-user-shield text-sky-600"></i> Operations Manager Verification Required
+              </p>
+              <p class="text-[11px] leading-relaxed">
+                All partner registrations must be verified and authorized by the <strong>Regional Operations Manager</strong> before accessing the Operations Deck.
+              </p>
+            </div>
+            <div class="pt-2 flex flex-col gap-2">
+              <button onclick="closeAppSubmittedModal('${partner.email}')" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs shadow-lg transition">
+                ✓ Understood, Go to Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    function closeAppSubmittedModal(email) {
+      const modal = document.getElementById("app-submitted-modal");
+      if (modal) modal.remove();
+      switchAuthTab('login');
+      if (email) {
+        document.getElementById('login-partner-id').value = email;
+        document.getElementById('login-partner-password').value = '';
+        document.getElementById('login-partner-password').focus();
+      }
+    }
+
+    function openPendingApprovalAlertModal(partner) {
+      const categoryLabel = partner.type === "room" 
+        ? "🏨 Room & Hotel Partner" 
+        : `🚕 Travel Partner (${partner.travelSubtype === "individual" ? "👤 Individual Driver" : "🏢 Fleet Agency"})`;
+
+      const modalHtml = `
+        <div id="pending-alert-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="glass-panel border-2 border-amber-400 rounded-3xl p-6 sm:p-8 bg-white/98 text-slate-900 shadow-2xl text-left max-w-md w-full space-y-4">
+            <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-md">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-amber-100 text-amber-900 border border-amber-300">
+                    Application Under Review
+                  </span>
+                  <h3 class="text-sm font-black text-slate-900 mt-0.5">${partner.name}</h3>
+                </div>
+              </div>
+              <button onclick="document.getElementById('pending-alert-modal').remove()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs">✕</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Partner Code:</span>
+                <span class="font-mono font-bold text-slate-900">${partner.partnerCode}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Classification:</span>
+                <span class="font-bold text-sky-800">${categoryLabel}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Submitted On:</span>
+                <span class="font-bold text-slate-700">${partner.appliedAt || 'Recent'}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 font-bold">Review Status:</span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-200 text-amber-950">
+                  ⏳ Awaiting Operations Manager Approval
+                </span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Your registration application is currently undergoing KYC and licensing review in the <strong>Operations Manager Portal</strong>. Once authorized, access to your Partner Deck will be granted immediately.
+            </p>
+            <div class="flex flex-col gap-2 pt-1">
+              <button onclick="document.getElementById('pending-alert-modal').remove()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                Close Notice
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+  </script>
+</body>
+</html>
